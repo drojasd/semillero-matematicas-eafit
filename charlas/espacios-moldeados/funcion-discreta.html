@@ -86,6 +86,18 @@ button.b:disabled{opacity:.35;cursor:not-allowed}
 .dots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--gold);display:inline-block}
 .dots i.f{background:var(--gold)}
 .tip{position:absolute;right:14px;bottom:12px;color:#6c6c80;font-size:12.5px;pointer-events:none}
+/* esquina superior derecha del dibujo: centrar en X / en Y y pantalla completa */
+.viewtools{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:3}
+.vt{min-width:40px;height:36px;padding:0 10px;border:1px solid #ffffff40;border-radius:8px;background:#000000b8;color:#e6e6f0;font:17px var(--serif);cursor:pointer;transition:border-color .18s,background .18s}
+.vt:hover:not(:disabled){border-color:#ffffffa0}
+.vt.x.on{border-color:var(--teal);background:#5cd0b32e;box-shadow:0 0 12px #5cd0b344}
+.vt.y.on{border-color:var(--orange);background:#ff862f2e;box-shadow:0 0 12px #ff862f44}
+.vt:disabled{opacity:.35;cursor:not-allowed}
+.vt svg{display:block;margin:0 auto}
+.stage:fullscreen{border:0;border-radius:0}
+/* respaldo si el navegador no permite pantalla completa: el dibujo ocupa toda la ventana */
+.stage.max{position:fixed;inset:0;z-index:50;border:0;border-radius:0}
+.vt.on:not(.x):not(.y){border-color:#ffffffa0;background:#ffffff1a}
 
 /* ---------- panel lateral ---------- */
 .side{display:flex;flex-direction:column;gap:9px;min-height:0;overflow:auto;padding-right:2px}
@@ -133,6 +145,33 @@ button.b:disabled{opacity:.35;cursor:not-allowed}
 }
 @keyframes kIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- selector de juego (encabezado) ---------- */
+.app[hidden]{display:none}
+.games{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.gtab{border:1px solid #ffffff40;border-radius:999px;padding:6px 15px;background:#00000040;color:#d6d6e4;font:15.5px var(--serif);cursor:pointer;transition:border-color .25s,box-shadow .25s,background .25s}
+.gtab:hover{border-color:#ffffffa0;color:#fff}
+.gtab.on{border-color:var(--goldA);color:#fff;background:#f0ac5f1f;box-shadow:0 0 14px #f0ac5f33}
+.gtab i{color:var(--goldA);font-style:italic}
+/* ---------- juego 2 · Teselas de luz ---------- */
+#cv2{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cv2.drag{cursor:grabbing}#cv2.hover{cursor:pointer}#cv2.peek{cursor:zoom-in}#cv2.paint{cursor:crosshair}
+#app2 .step[data-step="1"]{flex:1.15}#app2 .step[data-step="2"]{flex:1.35}#app2 .step[data-step="3"]{flex:1.25}#app2 .step[data-step="4"]{flex:1.15}
+#app2 label.card-n{gap:6px}
+.vt.ar,.vt.ord{font-size:14.5px}
+.vt.spd{display:flex;align-items:center;gap:5px;padding:0 8px;flex-shrink:0;font-size:13.5px;cursor:default}
+.vt.spd input[type=range]{width:84px;height:16px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
+.vt.spd input[type=range]:focus{outline:none}
+.vt.spd input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#ffffff38,#ffffff38 49%,var(--gold) 49%,var(--gold) 51%,#ffffff38 51%)}
+.vt.spd input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#ffffff38,#ffffff38 49%,var(--gold) 49%,var(--gold) 51%,#ffffff38 51%)}
+.vt.spd input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;margin-top:-4.5px;border:0;border-radius:50%;background:var(--gold);box-shadow:0 0 6px #f4d34599}
+.vt.spd input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:var(--gold);box-shadow:0 0 6px #f4d34599}
+.vt.spd input[type=number]{-moz-appearance:textfield}
+.vt.spd input[type=number]::-webkit-inner-spin-button,.vt.spd input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.vt.spd input[type=number]{width:50px;background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:6px;color:var(--gold);font:inherit;padding:1px 4px;text-align:right}
+.vt.spd span.x{color:var(--gold)}
+.vt.ar.on{border-color:var(--gold);background:#f4d3452e;box-shadow:0 0 12px #f4d34444}
+.vt.ord.on{border-color:var(--blue);background:#58c4dd2e;box-shadow:0 0 12px #58c4dd44}
 </style>
 </head>
 <body>
@@ -140,11 +179,15 @@ button.b:disabled{opacity:.35;cursor:not-allowed}
   <div class="hero-title">
     <p class="eyebrow">Espacios moldeados · laboratorio</p>
     <h1>Construye la estructura. <em>Luego, ponla a prueba.</em></h1>
+    <nav class="games" role="tablist" aria-label="Juegos">
+      <button class="gtab on" data-game="1" role="tab" aria-selected="true">Juego 1 · Continuidad <i>en moldes</i></button>
+      <button class="gtab" data-game="2" role="tab" aria-selected="false">Juego 2 · Teselas <i>de luz</i></button>
+    </nav>
   </div>
   <p class="lead">Un molde es una colección de parejas y singuletes. Esta página permite crear dos moldes,
     definir una función entre ellos y leer la continuidad desde la vecindad de cualquier pieza.</p>
 </section>
-<div class="app">
+<div class="app" id="app1">
 
   <nav class="steps" aria-label="Pasos del aplicativo">
     <section class="step active" data-step="1">
@@ -158,7 +201,7 @@ button.b:disabled{opacity:.35;cursor:not-allowed}
       </div>
     </section>
     <section class="step locked" data-step="2">
-      <header><b>2</b><span>Moldes</span><button class="b hb primary" id="confirm">✅ Confirmar moldes</button></header>
+      <header><b>2</b><span>Moldes</span><button class="b hb primary" id="confirm">✅ Confirmar moldes</button><button class="b hb" id="backSets" title="Volver al paso 1">⬅️ Conjuntos</button></header>
       <div class="row">
         <button class="b on" data-build="x">Editar <span data-tex="\mathcal{M}_X"></span></button>
         <button class="b y" data-build="y">Editar <span data-tex="\mathcal{M}_Y"></span></button>
@@ -181,7 +224,7 @@ button.b:disabled{opacity:.35;cursor:not-allowed}
       </div>
     </section>
     <section class="step locked" data-step="4">
-      <header><b>4</b><span>Jugar</span></header>
+      <header><b>4</b><span>Jugar</span><button class="b hb" id="backFun" title="Volver al paso 3">⬅️ Función</button></header>
       <div class="row"><button class="b play" id="play">▶ Jugar</button></div>
     </section>
     <button class="b reset" id="resetAll">Reiniciar todo</button>
@@ -196,6 +239,12 @@ button.b:disabled{opacity:.35;cursor:not-allowed}
     <canvas id="cv" aria-label="Grafo función en 3D: X a la izquierda, Y a la derecha"></canvas>
     <div class="guide" id="guide"></div>
     <div class="tip">arrastra para girar · rueda para acercar · doble clic: vista inicial</div>
+    <div class="viewtools" aria-label="Vista del grafo">
+      <button class="vt" id="homeBtn" title="Ver toda la figura"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></button>
+      <button class="vt x" id="focX" title="Centrar la vista en X" aria-pressed="false"><span data-tex="X"></span></button>
+      <button class="vt y" id="focY" title="Centrar la vista en Y" aria-pressed="false"><span data-tex="Y"></span></button>
+      <button class="vt" id="fsBtn" title="Pantalla completa">⛶</button>
+    </div>
   </main>
 
   <aside class="side">
@@ -206,6 +255,80 @@ button.b:disabled{opacity:.35;cursor:not-allowed}
     <div class="key">
       <span style="--c:var(--teal)">X</span><span style="--c:var(--orange)">Y</span>
       <span style="--c:var(--gold)">punto elegido y enlaces</span><span style="--c:var(--red)">enlace de f(x)</span>
+    </div>
+  </aside>
+</div>
+
+<!-- ======================= JUEGO 2 · TESELAS DE LUZ ======================= -->
+<div class="app" id="app2" hidden>
+
+  <nav class="steps" aria-label="Pasos del juego Teselas de luz">
+    <section class="step active" data-step="1">
+      <header><b>1</b><span>Rejillas</span><button class="b hb primary" id="t2create">Crear rejillas</button></header>
+      <div class="row">
+        <label class="card-n">lado <span data-tex="X"></span><input id="t2nx" type="number" min="1" max="25" value="10"></label>
+        <label class="card-n">lado <span data-tex="Y"></span><input id="t2ny" type="number" min="1" max="25" value="10"></label>
+        <span class="max">máx. 25</span>
+        <button class="b" id="t2view">Cambiar vista 3D</button>
+      </div>
+    </section>
+    <section class="step locked" data-step="2">
+      <header><b>2</b><span>Piezas</span><button class="b hb primary" id="t2define">Definir función</button><button class="b hb" id="t2backSets" title="Volver al paso 1">⬅️ Rejillas</button></header>
+      <div class="row">
+        <span class="const"><button class="b" id="t2snake" title="Todas las casillas, en orden de lectura">Usar todas ▾</button><div class="menu" id="t2allMenu" hidden style="grid-template-columns:repeat(3,auto);padding:6px 8px"><button data-s="x" style="padding:3px 12px"><span data-tex="X"></span></button><button data-s="y" style="padding:3px 12px"><span data-tex="Y"></span></button><button data-s="xy" style="padding:3px 12px">Ambos</button></div></span>
+        <span class="const"><button class="b" id="t2chess" title="Casillas intercaladas, como un tablero de ajedrez">Ajedrez ▾</button><div class="menu" id="t2chessMenu" hidden style="grid-template-columns:repeat(3,auto);padding:6px 8px"><button data-s="x" style="padding:3px 12px"><span data-tex="X"></span></button><button data-s="y" style="padding:3px 12px"><span data-tex="Y"></span></button><button data-s="xy" style="padding:3px 12px">Ambos</button></div></span>
+        <span class="sep"></span>
+        <button class="b" id="t2clrX">Vaciar <span data-tex="\mathcal{M}_X"></span></button>
+        <button class="b y" id="t2clrY">Vaciar <span data-tex="\mathcal{M}_Y"></span></button>
+      </div>
+    </section>
+    <section class="step locked" data-step="3">
+      <header><b>3</b><span>Función</span><button class="b hb" id="t2back">⬅️ Editar moldes</button><button class="b hb" id="t2resetMap">Reiniciar f</button></header>
+      <div class="row">
+        <div class="const">
+          <button class="b" id="t2constBtn">Constante ▾</button>
+          <span class="val" id="t2constVal"><span data-tex="y_i"></span></span>
+          <div class="menu" id="t2constMenu" hidden></div>
+        </div>
+        <button class="b" id="t2defMap">Embebimiento</button>
+      </div>
+    </section>
+    <section class="step locked" data-step="4">
+      <header><b>4</b><span>Jugar</span><button class="b hb" id="t2backFun" title="Volver al paso 3">⬅️ Función</button></header>
+      <div class="row"><button class="b play" id="t2play">▶ Jugar</button><button class="b" id="t2stepBack" title="Vuelve a la etapa anterior">⏮ Paso atrás</button><span class="sep"></span><button class="b on" id="t2modeLim" title="Pulsa una pieza: cada clic avanza la lectura del límite">Límite</button><button class="b" id="t2modeImg" title="Con el cursor presionado pasa por piezas de X o enciérralas: viajan a su imagen">Imagen de un conjunto</button></div>
+    </section>
+    <button class="b reset" id="t2resetAll">Reiniciar todo</button>
+  </nav>
+
+  <header class="brand">
+    <h1>Teselas <em>de luz</em></h1>
+    <p>El molde lo da la rejilla · Semillero de Matemáticas EAFIT</p>
+  </header>
+
+  <main class="stage" id="t2stage">
+    <canvas id="cv2" aria-label="Dos rejillas: dominio X en azul celeste y codominio Y en naranja"></canvas>
+    <div class="guide" id="t2guide"></div>
+    <div class="tip">clic derecho (o Ctrl) y arrastra para girar · rueda para acercar · doble clic: vista inicial</div>
+    <div class="viewtools" aria-label="Vista de las rejillas">
+      <label class="vt spd" title="Velocidad de la luz y de los bloques: más lento para seguir a dónde va cada uno">Velocidad <input id="t2spd" type="range" min="-1" max="1" step="0.001" value="0" title="0,3× en el centro"><input id="t2spdN" type="number" min="0.04" max="2.3" step="0.01" value="0.30" title="Escribe la velocidad (0,04 a 2,3) o usa la rueda: ±0,01; con Shift ±0,1"><span class="x">×</span></label>
+      <button class="vt ord on" id="t2order" title="Mostrar u ocultar el orden de las fichas (x₁, x₂, …)" aria-pressed="true">Orden</button>
+      <button class="vt ar" id="t2arrows" title="Mostrar u ocultar las flechas de f" aria-pressed="false">Flechas</button>
+      <button class="vt" id="t2home" title="Ver toda la figura"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 11.2 12 4l8.5 7.2"/><path d="M6 9.6V20h4.5v-5.5h3V20H18V9.6"/></svg></button>
+      <button class="vt x" id="t2focX" title="Centrar la vista en X" aria-pressed="false"><span data-tex="X"></span></button>
+      <button class="vt y" id="t2focY" title="Centrar la vista en Y" aria-pressed="false"><span data-tex="Y"></span></button>
+      <button class="vt" id="t2fs" title="Pantalla completa">⛶</button>
+    </div>
+  </main>
+
+  <aside class="side">
+    <section class="card"><h2>Moldes de la rejilla</h2><div class="fx" id="t2molds"></div></section>
+    <section class="card"><h2>Función</h2><div class="fx" id="t2fun"></div></section>
+    <section class="card" id="t2localCard"><h2>Lectura local</h2><div class="fx" id="t2local"></div></section>
+    <section class="card" id="t2limCard"><h2 id="t2limTitle">Límite en el punto</h2><div class="fx" id="t2limit"></div></section>
+    <div class="status" id="t2status" aria-live="polite"></div>
+    <div class="key">
+      <span style="--c:var(--blue)">X (dominio)</span><span style="--c:var(--orange)">Y (codominio)</span>
+      <span style="--c:var(--gold)">pieza elegida</span><span style="--c:var(--red)">su imagen f(x)</span>
     </div>
   </aside>
 </div>
@@ -228,7 +351,13 @@ const Logic = (() => {
     for (const [a, b] of pairs(edges)) { if (a === i) out.push(b); if (b === i) out.push(a); }
     return uniq(out);
   }
-  const star = (i, edges) => uniq([i, ...neighbors(i, edges)]);
+  /* tabla de vecinos de un molde, hecha una vez: para rejillas grandes (30 × 30) evita recorrer todas las aristas por cada nodo */
+  function adjacency(edges) {
+    const A = new Map(), add = (a, b) => { let l = A.get(a); if (!l) A.set(a, l = []); l.push(b); };
+    for (const [a, b] of pairs(edges)) { add(a, b); add(b, a); }
+    return A;
+  }
+  const star = (i, edges, adj) => uniq([i, ...(adj ? adj.get(i) || [] : neighbors(i, edges))]);
   /* el molde como lista de adyacencias: parejas y singuletes de los nodos aislados */
   function moldParts(n, edges) {
     const ps = pairs(edges).sort((p, q) => p[0] - q[0] || p[1] - q[1]);
@@ -248,10 +377,10 @@ const Logic = (() => {
   function failures(ex, ey, map) {
     return pairs(ex).filter(([a, b]) => map[a] !== map[b] && !ey.has(key(map[a], map[b])));
   }
-  function local(a, ny, ex, ey, map) {
-    const st = star(a, ex), punct = st.filter(i => i !== a);
+  function local(a, ny, ex, ey, map, ax, ay) {   /* ax, ay: tablas de vecinos opcionales (adjacency) */
+    const st = star(a, ex, ax), punct = st.filter(i => i !== a);
     const imgStar = uniq(st.map(i => map[i])), imgPunct = uniq(punct.map(i => map[i]));
-    const stars = imgPunct.map(y => star(y, ey));
+    const stars = imgPunct.map(y => star(y, ey, ay));
     const union = uniq(stars.flat());
     const universe = imgPunct.length === 0;
     const lim = universe ? range(ny) : stars.reduce((acc, s) => acc.filter(v => s.includes(v)));
@@ -268,7 +397,7 @@ const Logic = (() => {
   /* |Y| ≥ |X|: embebimiento x_i ↦ y_i.  |Y| < |X|: identidad módulo |Y|, x_i ↦ y_{i mod |Y|} (residuo 0 ↦ y_{|Y|}).
      Con índices desde 0 ambas son i ↦ i mod |Y|. */
   function defaultMap(nx, ny) { return range(nx).map(i => (((i + 1) % ny) || ny) - 1); }
-  return { key, pairs, range, uniq, neighbors, star, moldParts, isMold, failures, local, complete, bipartiteParts, bipartite, donut, defaultMap };
+  return { key, pairs, range, uniq, neighbors, adjacency, star, moldParts, isMold, failures, local, complete, bipartiteParts, bipartite, donut, defaultMap };
 })();
 </script>
 
@@ -291,7 +420,7 @@ const BAR = {
 
 /* ---------- estado ---------- */
 const S = {
-  phase: 1, nx: 0, ny: 0, ex: new Set(), ey: new Set(), map: [], noRing: false, view3d: false,
+  phase: 1, nx: 0, ny: 0, ex: new Set(), ey: new Set(), map: [], noRing: false, view3d: false, camFocus: null,
   build: 'x', pending: null, sel: null, stage: 0,
 };
 const anim = { appear: { x: [], y: [] }, write: { x: [], y: [] }, flashSet: { x: -1e9, y: -1e9 }, flash: new Map(),
@@ -380,14 +509,16 @@ const overview = () => ({ yaw: camBase(S.view3d).yaw, pitch: camBase(S.view3d).p
    3D: ese aro delante, de frente-oblicuo, y el otro detrás a un lado.  2D: un leve giro hacia él. */
 function focusView(side) {
   const wT = S.view3d ? 1 : 0, n = side === 'x' ? S.nx : S.ny, R = ringRadius(n);
-  const zoom = Math.max(1, Math.min(3, 0.36 * Math.min(W, H - 40) / ((R + RS) * fitScale(wT) || 1)));
+  const zoom = Math.max(1, Math.min(3.5, 0.42 * Math.min(W, H - 40) / ((R + RS) * fitScale(wT) || 1)));   /* el aro ocupa ~84 % del lado corto */
   const piv = [centers(wT)[side === 'x' ? 0 : 1], 0, 0];
   if (S.view3d) return { yaw: side === 'x' ? 1.1 : -1.1, pitch: 0.16, zoom, piv };
   return { yaw: CAM2.yaw + (side === 'x' ? 0.28 : -0.28), pitch: CAM2.pitch, zoom, piv };
 }
-const viewForPhase = () => S.phase === 2 ? focusView(S.build) : overview();
+/* si X o Y está presionado, la vista se centra en ese conjunto; si no, la de cada paso */
+const viewForPhase = () => S.camFocus ? focusView(S.camFocus) : S.phase === 2 ? focusView(S.build) : overview();
 let W = 0, H = 0, dpr = 1, fitS = 1, fitNeeded = true;
 const cv = $('#cv'), ctx = cv.getContext('2d');
+let onScreen = true; if (window.IntersectionObserver) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(cv);   /* fuera de pantalla: no se dibuja */
 function projRaw(p, yaw, pitch) {
   const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
   const x1 = p[0] * cy - p[1] * sy, y1 = p[0] * sy + p[1] * cy, z1 = p[2];
@@ -413,7 +544,7 @@ function P(p) {
   return { x: W / 2 + q.u * s, y: (H - 40) / 2 - q.v * s, d: q.d, k: q.k, r: RS * q.k * s };
 }
 function resize() {
-  const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+  const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) { W = 0; return; }   /* oculto (juego 2 activo): no se dibuja */
   if (w === W && h === H) return;
   W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fitNeeded = true;
@@ -550,6 +681,7 @@ function nodeStyle(side, i) {
   if (S.phase === 2 && S.build === side && S.pending === i) st.ring = C.gold;
   if (S.phase === 2 && S.build !== side) st.alpha = 0.38;          /* el conjunto que no se edita queda atenuado */
   if (S.phase === 3 && side === 'x' && S.pending === i) { st.ring = C.gold; st.color = C.gold; }
+  if (S.camFocus && S.camFocus !== side) st.alpha *= 0.35;         /* vista centrada en el otro conjunto: este queda atenuado */
   const fs = pulse(anim.flashSet[side]), f1 = pulse(anim.flash.get(side + i) ?? -1e9);
   st.glow = Math.max(st.glow, fs * 0.8, f1);
   return st;
@@ -571,6 +703,7 @@ function edgeStyle(side, a, b) {
       else st.alpha = 0.1;
     }
   }
+  if (S.camFocus && S.camFocus !== side) st.alpha *= 0.35;
   return st;
 }
 function arrowStyle(i) {
@@ -589,6 +722,7 @@ function arrowStyle(i) {
 /* ---------- cuadro ---------- */
 function frame() {
   requestAnimationFrame(frame);
+  if (!onScreen) return;
   resize(); if (!W) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
@@ -768,9 +902,12 @@ function render(fromPlay) {
   ['complete', 'bipartite', 'donut', 'confirm', 'resetMold'].forEach(id => { $('#' + id).disabled = S.phase !== 2; });
   $('#defMap').innerHTML = S.ny >= S.nx ? 'Embebimiento' : 'Identidad módulo ' + tex('|Y|');
   $('#viewBtn').textContent = S.view3d ? 'Cambiar vista 2D' : 'Cambiar vista 3D';
+  ['x', 'y'].forEach(s => { const b = $('#foc' + s.toUpperCase()); b.classList.toggle('on', S.camFocus === s); b.setAttribute('aria-pressed', String(S.camFocus === s)); b.disabled = S.phase === 1; });
+  $('#homeBtn').disabled = S.phase === 1;
   $('#noRing').classList.toggle('on', S.noRing); $('#noRing').setAttribute('aria-pressed', String(S.noRing));
   $$('[data-build]').forEach(b => { b.disabled = S.phase !== 2; });
   ['constBtn', 'defMap', 'backMolds', 'resetMap'].forEach(id => { $('#' + id).disabled = S.phase !== 3; });
+  $('#backSets').disabled = S.phase !== 2; $('#backFun').disabled = S.phase !== 4;
   $('#play').disabled = !(S.phase === 3 && complete());
   const cst = complete() && S.nx > 0 && S.map.every(v => v === S.map[0]);
   $('#constVal').classList.toggle('set', cst);
@@ -844,7 +981,7 @@ function status() {
 function createSets() {
   const nx = Math.max(1, Math.min(50, parseInt($('#nx').value, 10) || 6)), ny = Math.max(1, Math.min(50, parseInt($('#ny').value, 10) || 7));
   $('#nx').value = nx; $('#ny').value = ny;
-  Object.assign(S, { nx, ny, ex: new Set(), ey: new Set(), map: Array(nx).fill(null), phase: 2, build: 'x', pending: null, sel: null, stage: 0 });
+  Object.assign(S, { camFocus: null, nx, ny, ex: new Set(), ey: new Set(), map: Array(nx).fill(null), phase: 2, build: 'x', pending: null, sel: null, stage: 0 });
   S.view3d = false; G.w = G.wTo = 0; buildGeometry(); camTo(overview(), true);   /* los moldes se editan en la vista 2D */
   const now = performance.now();
   /* 1.º los nodos recorren su círculo (GrowFromCenter escalonado); 2.º las etiquetas se escriben con el mismo recorrido */
@@ -863,6 +1000,7 @@ function createSets() {
 }
 /* la cámara gira en torno al conjunto que se edita y, al llegar, ese conjunto se alumbra */
 function focusBuild(side) {
+  S.camFocus = null;
   camTo(focusView(side));
   anim.flashSet[side] = performance.now() + 650;
 }
@@ -884,6 +1022,29 @@ $('#bipartite').onclick = () => setGraph('bipartite');
 $('#donut').onclick = () => setGraph('donut');
 /* quita/pone el contorno punteado que marca a los nodos (singuletes) */
 $('#noRing').onclick = () => { S.noRing = !S.noRing; render(); };
+/* X / Y: centra la vista en ese conjunto; presionar el otro cambia el centro, presionar el mismo lo suelta */
+['x', 'y'].forEach(side => { $('#foc' + side.toUpperCase()).onclick = () => {
+  if (S.phase === 1) return;
+  S.camFocus = S.camFocus === side ? null : side;
+  camTo(viewForPhase());
+  if (S.camFocus) anim.flashSet[side] = performance.now() + 650;   /* al llegar, el conjunto se alumbra */
+  render();
+}; });
+/* inicio: suelta X / Y y vuelve a encuadrar toda la figura (los dos conjuntos), deshaciendo giros y zoom */
+$('#homeBtn').onclick = () => { if (S.phase === 1) return; S.camFocus = null; camTo(overview()); render(); };
+/* pantalla completa solo para el dibujo (el lienzo se reajusta solo en cada cuadro) */
+function fsSync() { const on = !!document.fullscreenElement || $('.stage').classList.contains('max'); $('#fsBtn').title = on ? 'Salir de pantalla completa (Esc)' : 'Pantalla completa'; $('#fsBtn').classList.toggle('on', on); }
+function setMax(on) { $('.stage').classList.toggle('max', on); fsSync(); }
+$('#fsBtn').onclick = () => {
+  const st = $('.stage');
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  if (st.classList.contains('max')) { setMax(false); return; }
+  let p = null; try { p = st.requestFullscreen ? st.requestFullscreen() : null; } catch (e) {}
+  if (p && p.catch) p.catch(() => setMax(true));
+  setTimeout(() => { if (!document.fullscreenElement) setMax(true); }, 400);   /* p. ej. en visores incrustados que lo ignoran */
+};
+document.addEventListener('fullscreenchange', fsSync);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.stage').classList.contains('max')) setMax(false); });
 /* cambia entre vista 2D y 3D en cualquier momento (los mismos aros, siempre embebidos en 3D) */
 $('#viewBtn').onclick = () => { setView(!S.view3d); if (S.phase === 2) anim.flashSet[S.build] = performance.now() + 700; render(); };
 /* embebimiento (|Y| ≥ |X|) o identidad módulo |Y| (|Y| < |X|) */
@@ -896,9 +1057,12 @@ $('#defMap').onclick = () => {
 $('#resetMold').onclick = () => { if (S.phase !== 2) return; if (S.build === 'x') S.ex = new Set(); else S.ey = new Set(); S.pending = null; anim.flashSet[S.build] = performance.now(); render(); };
 $('#confirm').onclick = () => { S.map = Array(S.nx).fill(null); anim.arrowBorn = []; enterPhase3(); };
 $('#backMolds').onclick = () => { Object.assign(S, { phase: 2, build: 'x', pending: null, sel: null, stage: 0 }); setView(false); focusBuild('x'); render(); };
+/* volver al paso anterior: 2 → 1 (para cambiar |X| y |Y|; «Crear conjuntos» empieza de nuevo) y 4 → 3 (f se conserva) */
+$('#backSets').onclick = () => { if (S.phase !== 2) return; clearTimeout(createSets.tm); S.camFocus = null; Object.assign(S, { phase: 1, pending: null, sel: null, stage: 0 }); render(); };
+$('#backFun').onclick = () => { if (S.phase !== 4) return; enterPhase3(); };
 $('#resetMap').onclick = () => { S.map = Array(S.nx).fill(null); anim.arrowBorn = []; S.pending = null; render(); };
 $('#play').onclick = () => { if (!complete()) return; Object.assign(S, { phase: 4, pending: null, sel: null, stage: 0 }); anim.demo = null; render(); };
-$('#resetAll').onclick = () => { Object.assign(S, { phase: 1, nx: 0, ny: 0, ex: new Set(), ey: new Set(), map: [], build: 'x', pending: null, sel: null, stage: 0 }); G.X = []; G.Y = []; anim.demo = null; clearTimeout(createSets.tm); S.view3d = false; G.w = G.wTo = 0; camTo(overview(), true); $('#nx').value = 6; $('#ny').value = 7; render(); };
+$('#resetAll').onclick = () => { S.camFocus = null; if (document.fullscreenElement) document.exitFullscreen(); Object.assign(S, { phase: 1, nx: 0, ny: 0, ex: new Set(), ey: new Set(), map: [], build: 'x', pending: null, sel: null, stage: 0 }); G.X = []; G.Y = []; anim.demo = null; clearTimeout(createSets.tm); S.view3d = false; G.w = G.wTo = 0; camTo(overview(), true); $('#nx').value = 6; $('#ny').value = 7; render(); };
 /* constante: despliega Y y crea todos los enlaces X → y_i */
 const menu = $('#constMenu');
 $('#constBtn').onclick = e => {
@@ -952,12 +1116,987 @@ function writeIn() {
   setTimeout(() => roots.forEach(r => r.classList.remove('wr')), t + 1200);
 }
 function boot() {
-  renderStaticTex(); render(); writeIn();
+  renderStaticTex(); render();   /* página estática: sin efecto de escritura al abrir (pedido de John, 2026-12-04) */
   if (document.fonts) ['italic 20px "LM Roman"', '20px "LM Roman"', 'italic 20px KaTeX_Math', '20px KaTeX_Main'].forEach(f => document.fonts.load(f).catch(() => {}));
 }
 if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
 requestAnimationFrame(frame);
 })();
 </script>
+
+<script>
+/* ======================================================================
+   JUEGO 2 · TESELAS DE LUZ
+   Dos rejillas de lado elegido por el usuario. Pulsar una casilla o arrastrar por varias elige
+   las piezas que se usan, EN ESE ORDEN (x_1, x_2, …). El molde lo da la rejilla: dos piezas
+   elegidas son vecinas si sus casillas comparten un lado o una esquina (la diagonal cuenta).
+   La matemática es la misma `Logic` del juego 1 (probada contra main.tex): los nodos son
+   índices 0..n−1 por orden de selección y las aristas, parejas 'a-b' de esos índices.
+   Juego: las 6 etapas del juego 1. Con «Flechas» se ven los enlaces de f; sin ellas, la luz de
+   cada pieza viaja a su imagen (etapa 3) y en la etapa 6 los bloques se levantan y se posan.
+   ====================================================================== */
+(() => {
+'use strict';
+const L = Logic, root = document.getElementById('app2'), app1 = document.getElementById('app1');
+const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
+const C = { blue:'#58C4DD', orange:'#FF862F', gold:'#F4D345', goldA:'#F0AC5F', red:'#FC6255', green:'#83C167',
+            edge:'#8a837a', edgeLit:'#F2ECE0' };
+/* barras de color de Manim (A claro → E oscuro): el sombreado de cada pieza recorre su barra */
+const BAR = {
+  [C.blue]:   ['#C7E9F1', '#9CDCEB', '#58C4DD', '#29ABCA', '#236B8E'],
+  [C.orange]: ['#FFC9A3', '#FFA766', '#FF862F', '#E5712A', '#C25E22'],
+  [C.gold]:   ['#FFF1B6', '#FFEA94', '#F4D345', '#E8C11C', '#C9A514'],
+  [C.red]:    ['#F7A1A3', '#FF8080', '#FC6255', '#E65A4C', '#CF5044'],
+};
+const clamp = v => v < 0 ? 0 : v > 1 ? 1 : v, lerp = (a, b, t) => a + (b - a) * t;
+const easeOut = t => 1 - Math.pow(1 - t, 3), easeIO = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function rgb(hex) { const n = parseInt(hex.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(hex, a) { return 'rgba(' + rgb(hex).join(',') + ',' + Math.max(0, a).toFixed(3) + ')'; }
+const mixHex = (a, b, t) => { const B = rgb(b); return '#' + rgb(a).map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const mixBar = (a, b, t) => a.map((c, i) => mixHex(c, b[i], t));
+/* "alumbrar un poco y volver a la normalidad": sube 150 ms y se apaga en 750 ms */
+const pulse = t0 => { const t = performance.now() - t0; return t < 0 ? 0 : t < 150 ? t / 150 : clamp(1 - (t - 150) / 750); };
+const bez = (P0, P1, P2, P3, t) => { const a = (1 - t) ** 3, b = 3 * (1 - t) ** 2 * t, c = 3 * (1 - t) * t * t, d = t ** 3; return [0, 1, 2].map(k => a * P0[k] + b * P1[k] + c * P2[k] + d * P3[k]); };
+
+/* ---------- KaTeX con respaldo ---------- */
+const hasK = () => typeof katex !== 'undefined';
+function tex(s, display) {
+  if (hasK()) { try { return katex.renderToString(s, { throwOnError: false, displayMode: !!display }); } catch (e) {} }
+  return '<span style="font-style:italic">' + s.replace(/[\\{}]|mathcal|mathring|limits|bigcup|bigcap|varnothing|mapsto/g, '').replace(/_/g, '') + '</span>';
+}
+const nm = (side, i) => side + '_{' + (i + 1) + '}';
+const setHtml = (arr, side) => arr.length ? tex('\\{') + arr.map(i => tex(nm(side, i))).join(', ') + tex('\\}') : tex('\\varnothing');
+
+/* ---------- estado ---------- */
+const S = { phase: 1, nx: 0, ny: 0, ord: { x: [], y: [] }, inv: { x: [], y: [] }, ed: { x: new Set(), y: new Set() },
+            map: [], mode: 'lim', imgSet: [], arrows: false, order: true, view3d: false, focus: null, pending: null, sel: null, stage: 0, hover: null };
+const A = { flash: new Map(), born: new Map(), arrowBorn: [], orbs: [], stageT: 0, gridBorn: 0,
+            depart: new Map(), arrive: new Map(), land: new Map() };
+const NX = () => S.ord.x.length, NY = () => S.ord.y.length;
+const sideN = side => side === 'x' ? S.nx : S.ny;
+function reindex() {
+  for (const side of ['x', 'y']) { const inv = new Array(sideN(side) ** 2).fill(-1); S.ord[side].forEach((c, i) => { inv[c] = i; }); S.inv[side] = inv; }
+}
+
+/* ======================================================================
+   GEOMETRÍA: dos rejillas embebidas en 3D (las mismas dos disposiciones del juego 1).
+   · Vista 2D: las rejillas en el plano y = 0, lado a lado, casi de frente.
+   · Vista 3D: en planos PARALELOS x = −D (dominio) y x = +D (codominio).
+   G.w ∈ [0,1] mezcla ambas: el eje horizontal de cada rejilla gira 90° y su centro se desliza.
+   ====================================================================== */
+const SP = 1, TS = 1, HT = TS / 2;               /* hoja de cuaderno: las casillas van pegadas (lado = paso) */
+const G = { w: 0, wFrom: 0, wTo: 0, t0: -1e9, D: 3, c2: [0, 0], f: 40, hx: 1, hy: 1 };
+const CAM0 = { yaw: -0.5, pitch: 0.24 }, CAM2 = { yaw: -0.26, pitch: 0.3 };   /* 2D algo inclinada: se ve el grosor de los ladrillos */
+const halfExt = n => (n - 1) / 2 * SP + HT;
+const centers = w => [lerp(G.c2[0], -G.D, w), lerp(G.c2[1], G.D, w)];
+const axisH = w => [Math.cos(w * Math.PI / 2), Math.sin(w * Math.PI / 2), 0];
+/* normal de cada rejilla: en 2D hacia la cámara (−y); en 3D, hacia la otra rejilla */
+function nrm(side, w) {
+  const b = side === 'x' ? [1, 0, 0] : [-1, 0, 0], v = [lerp(0, b[0], w), lerp(-1, 0, w), 0], l = Math.hypot(...v) || 1;
+  return v.map(x => x / l);
+}
+function cellUV(side, c) { const n = sideN(side), r = Math.floor(c / n), k = c % n; return [(k - (n - 1) / 2) * SP, ((n - 1) / 2 - r) * SP]; }
+function W3(side, u, v, w, off) {
+  const cx = centers(w)[side === 'x' ? 0 : 1], h = axisH(w), n = nrm(side, w), o = off || 0;
+  return [cx + h[0] * u + n[0] * o, h[1] * u + n[1] * o, v + n[2] * o];
+}
+function buildGeometry() {
+  G.hx = halfExt(S.nx); G.hy = halfExt(S.ny);
+  const sy = Math.abs(Math.sin(CAM0.yaw)), cy = Math.cos(CAM0.yaw);
+  G.D = Math.max(2.4, ((G.hx + G.hy) * sy + 2.4) / (2 * cy));
+  const gap = Math.max(1.8, 0.4 * (G.hx + G.hy));
+  G.c2 = [-gap / 2 - G.hy, gap / 2 + G.hx];       /* lado a lado y centrado en el origen */
+  const R = Math.max(G.D + 1.5 * Math.max(G.hx, G.hy), Math.abs(G.c2[0]) + G.hx, G.c2[1] + G.hy);
+  G.f = 5.5 * R;
+}
+function geomStep(now) {
+  if (G.w === G.wTo) return;
+  const t = clamp((now - G.t0) / 900);
+  G.w = t >= 1 ? G.wTo : lerp(G.wFrom, G.wTo, easeIO(t));
+}
+function setView(v3, instant) {
+  S.view3d = v3; G.wFrom = G.w; G.wTo = v3 ? 1 : 0; G.t0 = performance.now();
+  if (instant) G.w = G.wTo;
+  if (S.phase > 1) camTo(viewForPhase(), instant);
+}
+
+/* ---------- cámara y proyección ---------- */
+const cam = { yaw: CAM2.yaw, pitch: CAM2.pitch, zoom: 1, piv: [0, 0, 0], tgt: null };
+const angLerp = (a, b, k) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a + d * k; };
+function camTo(t, instant) { if (instant) { Object.assign(cam, { yaw: t.yaw, pitch: t.pitch, zoom: t.zoom, piv: t.piv.slice(), tgt: null }); return; } cam.tgt = t; }
+function camStep(dt) {
+  const t = cam.tgt; if (!t) return;
+  const k = 1 - Math.exp(-dt / 260);
+  cam.yaw = angLerp(cam.yaw, t.yaw, k); cam.pitch += (t.pitch - cam.pitch) * k; cam.zoom += (t.zoom - cam.zoom) * k;
+  cam.piv = cam.piv.map((v, i) => v + (t.piv[i] - v) * k);
+  if (Math.abs(angLerp(cam.yaw, t.yaw, 1) - cam.yaw) < 1e-3 && Math.abs(t.zoom - cam.zoom) < 1e-3 && Math.hypot(...cam.piv.map((v, i) => v - t.piv[i])) < 1e-3) camTo(t, true);
+}
+const camBase = v3 => v3 ? CAM0 : CAM2;
+const overview = () => ({ yaw: camBase(S.view3d).yaw, pitch: camBase(S.view3d).pitch, zoom: 1, piv: [0, 0, 0] });
+function focusView(side) {
+  const wT = S.view3d ? 1 : 0, h = side === 'x' ? G.hx : G.hy;
+  const zoom = Math.max(1, Math.min(3.5, 0.42 * Math.min(W, H - 40) / ((h * 1.15) * fitScale(wT) || 1)));
+  const piv = [centers(wT)[side === 'x' ? 0 : 1], 0, 0];
+  if (S.view3d) return { yaw: -1.2, pitch: 0.18, zoom, piv };
+  return { yaw: CAM2.yaw + (side === 'x' ? 0.2 : -0.2), pitch: CAM2.pitch, zoom, piv };
+}
+const viewForPhase = () => S.focus ? focusView(S.focus) : overview();
+let W = 0, H = 0, dpr = 1, fitS = 1;
+const cv = $('#cv2'), ctx = cv.getContext('2d');
+let onScreen = true; if (window.IntersectionObserver) new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }).observe(cv);   /* fuera de pantalla: no se dibuja */
+function projRaw(p, yaw, pitch) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  const x1 = p[0] * cy - p[1] * sy, y1 = p[0] * sy + p[1] * cy, z1 = p[2];
+  const d = y1 * cp - z1 * sp, up = y1 * sp + z1 * cp, k = G.f / (G.f + d);
+  return { u: x1 * k, v: up * k, d, k };
+}
+/* encuadre medido con la cámara general de cada disposición: la escena no "respira" al girar */
+function fitScale(w) {
+  const yaw = lerp(CAM2.yaw, CAM0.yaw, w), pitch = lerp(CAM2.pitch, CAM0.pitch, w);
+  let u0 = 1e9, u1 = -1e9, v0 = 1e9, v1 = -1e9;
+  for (const side of ['x', 'y']) {
+    const h = side === 'x' ? G.hx : G.hy;
+    for (const [a, b] of [[-h, h], [h, h], [h, -h], [-h, -h]]) {
+      const q = projRaw(W3(side, a, b, w, 0), yaw, pitch);
+      u0 = Math.min(u0, q.u); u1 = Math.max(u1, q.u); v0 = Math.min(v0, q.v); v1 = Math.max(v1, q.v);
+    }
+  }
+  const bw = Math.max(1, Math.max(-u0, u1) * 2), bh = Math.max(1, Math.max(-v0, v1) * 2);
+  return Math.min((W - 70) / bw, (H - 130) / bh);
+}
+function P(p) {
+  const q = projRaw([p[0] - cam.piv[0], p[1] - cam.piv[1], p[2] - cam.piv[2]], cam.yaw, cam.pitch), s = fitS * cam.zoom;
+  return { x: W / 2 + q.u * s, y: (H - 40) / 2 - q.v * s, d: q.d, k: q.k, s: q.k * s };
+}
+function resize() {
+  const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) { W = 0; return; }
+  if (w === W && h === H) return;
+  W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+}
+/* lado de cada rejilla que mira a la cámara (+1 / −1 sobre su normal) */
+const facing = side => { const a = P(W3(side, 0, 0, G.w, 0)), b = P(W3(side, 0, 0, G.w, 0.5)); return b.d < a.d ? 1 : -1; };
+
+/* ---------- piezas ---------- */
+let TQ = { x: [], y: [] };   /* cuadriláteros proyectados de este cuadro (sirven también para elegir) */
+function tileQuad(side, c) {
+  const [u, v] = cellUV(side, c);
+  const pts = [[u - HT, v + HT], [u + HT, v + HT], [u + HT, v - HT], [u - HT, v - HT]].map(([a, b]) => P(W3(side, a, b, G.w, 0)));
+  const m = P(W3(side, u, v, G.w, 0));
+  return { c: pts, m, d: m.d };
+}
+function quadPath(c) { ctx.beginPath(); ctx.moveTo(c[0].x, c[0].y); for (let k = 1; k < c.length; k++) ctx.lineTo(c[k].x, c[k].y); ctx.closePath(); }
+function inQuad(c, x, y) {
+  let pos = 0, neg = 0;
+  for (let k = 0; k < 4; k++) { const a = c[k], b = c[(k + 1) % 4], cr = (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x); if (cr > 0) pos++; else if (cr < 0) neg++; }
+  return !(pos && neg);
+}
+const quadArea = c => Math.abs((c[0].x * c[1].y - c[1].x * c[0].y) + (c[1].x * c[2].y - c[2].x * c[1].y) + (c[2].x * c[3].y - c[3].x * c[2].y) + (c[3].x * c[0].y - c[0].x * c[3].y)) / 2;
+function emptyCell(T, side, a, hov) {
+  ctx.save(); quadPath(T.c);
+  ctx.fillStyle = hov ? rgba(side === 'x' ? C.blue : C.orange, 0.2) : 'rgba(150,175,225,' + (a * 0.12).toFixed(3) + ')'; ctx.fill();
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(150,175,225,' + Math.min(1, a * 1.6).toFixed(3) + ')'; ctx.stroke();
+  if (hov) { ctx.lineWidth = 1.8; ctx.strokeStyle = side === 'x' ? C.blue : C.orange; ctx.stroke(); }
+  ctx.restore();
+}
+/* pieza con el sombreado de su barra (la luz viene de arriba a la izquierda) y, si alumbra, su halo */
+function drawTile(c, bar, alpha, glow) {
+  if (alpha <= 0.003) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  if (glow > 0) { ctx.shadowColor = rgba(bar[2], 0.95 * glow); ctx.shadowBlur = 8 + 26 * glow; }
+  const g = ctx.createLinearGradient(c[0].x, c[0].y, c[2].x, c[2].y);
+  g.addColorStop(0, bar[1]); g.addColorStop(0.55, bar[2]); g.addColorStop(1, bar[4]);
+  quadPath(c); ctx.fillStyle = g; ctx.fill();
+  if (!(glow > 0)) { ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.stroke(); }
+  if (glow > 0) { ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = 1.2 + 1.4 * glow; ctx.strokeStyle = bar[0]; ctx.stroke(); }
+  ctx.restore();
+}
+/* etiqueta x_i en negro, Latin Modern, centrada en la pieza y recortada a ella */
+const FONT_I = '"LM Roman", KaTeX_Math, "Times New Roman", serif', FONT_R = '"LM Roman", KaTeX_Main, "Times New Roman", serif';
+const MEAS = new Map();
+if (document.fonts) document.fonts.ready.then(() => MEAS.clear());   /* volver a medir con la fuente ya cargada */
+function measW(font, txt) { const k = font + '|' + txt; let v = MEAS.get(k); if (v === undefined) { ctx.font = font.replace('#', '100px'); v = ctx.measureText(txt).width / 100; MEAS.set(k, v); } return v; }
+function label(c, m, side, i, alpha) {
+  const wpx = Math.hypot(c[1].x - c[0].x, c[1].y - c[0].y), hpx = Math.hypot(c[2].x - c[1].x, c[2].y - c[1].y);
+  if (Math.min(wpx, hpx) < 9 || alpha <= 0.05) return;
+  const sub = String(i + 1), SUB = 0.64;
+  let fs = Math.min(hpx * 0.56, 64);
+  let w1 = measW('italic # ' + FONT_I, side) * fs, w2 = measW('# ' + FONT_R, sub) * fs * SUB;
+  const k = Math.min(1, wpx * 0.8 / (w1 + fs * 0.05 + w2)); fs *= k; w1 *= k; w2 *= k;
+  const x0 = m.x - (w1 + fs * 0.05 + w2) / 2, base = m.y + fs * 0.14;
+  ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = '#101010';   /* sin recorte: el texto ya se ajusta al ancho de la pieza */ ctx.textBaseline = 'alphabetic';
+  ctx.font = 'italic ' + fs.toFixed(2) + 'px ' + FONT_I; ctx.fillText(side, x0, base);
+  ctx.font = (fs * SUB).toFixed(2) + 'px ' + FONT_R; ctx.fillText(sub, x0 + w1 + fs * 0.05, base + fs * 0.3);
+  ctx.restore();
+}
+function ringQuad(T, color) {
+  const c = T.c.map(p => ({ x: T.m.x + (p.x - T.m.x) * 1.22, y: T.m.y + (p.y - T.m.y) * 1.22 }));
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 1.7; ctx.globalAlpha = 0.95;
+  if (color === C.gold) { ctx.setLineDash([5, 4]); ctx.lineDashOffset = -performance.now() / 40; }
+  quadPath(c); ctx.stroke(); ctx.restore();
+}
+/* ladrillo 3D: cada ficha tiene grosor TH (sale de la hoja hacia la cámara) y una junta fina con sus vecinas.
+   Se dibujan primero los cantos (claro arriba/izquierda, oscuro abajo/derecha) y al final la cara frontal. */
+const TH = 0.5, BRK = 1;   /* grosor de ladrillo; pegados (sin junta): cada uno se distingue por su borde */
+const visOff = side => facing(side) > 0 ? TH : 0;   /* cara que se ve: la de relieve (delante) o la de la hoja (detrás) */
+function brickAt(side, c) {
+  const [u, v] = cellUV(side, c), h = HT * BRK, fr = facing(side) > 0;
+  const cs = [[u - h, v + h], [u + h, v + h], [u + h, v - h], [u - h, v - h]];
+  const back = cs.map(([a, b]) => P(W3(side, a, b, G.w, 0))), front = cs.map(([a, b]) => P(W3(side, a, b, G.w, TH)));
+  return { back, front, vis: fr ? front : back, m: P(W3(side, u, v, G.w, fr ? TH : 0)), mid: P(W3(side, u, v, G.w, TH / 2)) };
+}
+function drawBrick(back, front, bar, alpha, glow, open) {
+  if (alpha <= 0.003) return;
+  const avg = q => (q[0].d + q[1].d + q[2].d + q[3].d) / 4;
+  if (avg(back) < avg(front)) { drawTile(back, bar, alpha, glow); return; }   /* visto por detrás: plana, a ras de la cuadrícula */
+  const sides = [0, 1, 2, 3].filter(k => !open || open[k]).map(k => { const q = [back[k], back[(k + 1) % 4], front[(k + 1) % 4], front[k]]; return { q, k, d: (q[0].d + q[1].d + q[2].d + q[3].d) / 4 }; }).sort((a, b) => b.d - a.d);
+  ctx.save(); ctx.globalAlpha = alpha;
+  for (const F of sides) { quadPath(F.q); ctx.fillStyle = bar[F.k === 0 || F.k === 3 ? 3 : 4]; ctx.fill(); ctx.lineWidth = 0.8; ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.stroke(); }
+  ctx.restore();
+  drawTile(front, bar, alpha, glow);
+}
+/* bloquecito (duplicado de una pieza) en el espacio: 6 caras ordenadas por profundidad */
+function drawBox(cen, bar, alpha, glow, side, i) {
+  const h = axisH(G.w), n = nrm('x', G.w), t = TH / 2, HB = HT * BRK, pts = [];
+  for (const sn of [-1, 1]) for (const [a, b] of [[-1, 1], [1, 1], [1, -1], [-1, -1]])
+    pts.push(P([cen[0] + h[0] * a * HB + n[0] * sn * t, cen[1] + h[1] * a * HB + n[1] * sn * t, cen[2] + b * HB + n[2] * sn * t]));
+  const m = P(cen);
+  ctx.save(); ctx.globalAlpha = alpha;
+  if (glow > 0) {   /* halo de luz que lleva consigo */
+    const R = m.s * TS * 1.25, g = ctx.createRadialGradient(m.x, m.y, R * 0.2, m.x, m.y, R);
+    g.addColorStop(0, rgba(bar[2], 0.55 * glow)); g.addColorStop(1, rgba(bar[2], 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(m.x, m.y, R, 0, 7); ctx.fill();
+  }
+  const faces = [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]].map((f, k) => ({ f, k, d: f.reduce((s, j) => s + pts[j].d, 0) / 4 }));
+  /* caja delgada y convexa: la cara grande lejana, luego los cantos y al final la cara grande cercana */
+  faces.sort((a, b) => (a.k < 2) - (b.k < 2) || b.d - a.d);
+  const big = faces.filter(F => F.k < 2).sort((a, b) => b.d - a.d); faces.splice(0, faces.length, big[0], ...faces.filter(F => F.k >= 2), big[1]);
+  for (const F of faces) {
+    const c = F.f.map(j => pts[j]);
+    if (F.k < 2) { const g = ctx.createLinearGradient(c[0].x, c[0].y, c[2].x, c[2].y); g.addColorStop(0, bar[1]); g.addColorStop(0.55, bar[2]); g.addColorStop(1, bar[4]); ctx.fillStyle = g; }
+    else ctx.fillStyle = bar[F.k % 2 ? 3 : 4];
+    quadPath(c); ctx.fill(); ctx.lineWidth = 0.8; ctx.strokeStyle = rgba(bar[0], 0.7); ctx.stroke();
+  }
+  ctx.restore();
+  const front = faces[faces.length - 1];
+  if (S.order && front.k < 2) label(front.f.map(j => pts[j]), m, side, i, alpha);
+}
+
+/* ---------- enlaces de f: salen perpendiculares a X y llegan perpendiculares a Y ---------- */
+function arcCtrl(i, j) {
+  const w = G.w, [ui, vi] = cellUV('x', S.ord.x[i]), [uj, vj] = cellUV('y', S.ord.y[j]);
+  const p = W3('x', ui, vi, w, visOff('x')), q = W3('y', uj, vj, w, visOff('y')), dist = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]);
+  const grp = []; for (let k = 0; k < S.map.length; k++) if (S.map[k] === j) grp.push(k);
+  const rank = Math.max(0, grp.indexOf(i)), gc = Math.max(1, grp.length);
+  const Hh = dist * 0.3 + 0.2, B = dist * 0.1 + 0.16 * (rank - (gc - 1) / 2);
+  const c1 = W3('x', ui, vi, w, Hh), c2 = W3('y', uj, vj, w, Hh); c1[2] += B; c2[2] += B;
+  return [p, c1, c2, q];
+}
+function arcPts(i, j) { const K = arcCtrl(i, j), out = []; for (let s = 0; s <= 48; s++) out.push(bez(...K, s / 48)); return out; }
+function drawCurve(pts3, color, alpha, width, prog) {
+  if (alpha <= 0.003) return;
+  let sp = pts3.map(P);
+  const A0 = sp[0], B0 = sp[sp.length - 1], rA = A0.s * HT * 1.05, rB = B0.s * HT * 1.15;
+  let s0 = 0, s1 = sp.length - 1;
+  while (s0 < s1 && Math.hypot(sp[s0].x - A0.x, sp[s0].y - A0.y) < rA) s0++;
+  while (s1 > s0 && Math.hypot(sp[s1].x - B0.x, sp[s1].y - B0.y) < rB) s1--;
+  sp = sp.slice(s0, s1 + 1); if (sp.length < 2) return;
+  const n = Math.max(2, Math.ceil(sp.length * clamp(prog)));
+  ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(sp[0].x, sp[0].y); for (let k = 1; k < n; k++) ctx.lineTo(sp[k].x, sp[k].y); ctx.stroke();
+  const a = sp[n - 2], b = sp[n - 1], ang = Math.atan2(b.y - a.y, b.x - a.x), h = 7 + width * 1.6;
+  ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x - Math.cos(ang - 0.38) * h, b.y - Math.sin(ang - 0.38) * h);
+  ctx.lineTo(b.x - Math.cos(ang + 0.38) * h, b.y - Math.sin(ang + 0.38) * h); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+/* el haz de luz de una pieza: un bloque de luz con la forma de la pieza que viaja por el enlace,
+   con estela, y llega a ocupar exactamente la pieza de destino */
+function lightQuad(pos, sc) {
+  const h = axisH(G.w);
+  return [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([u, v]) => P([pos[0] + h[0] * u * HT * sc, pos[1] + h[1] * u * HT * sc, pos[2] + v * HT * sc]));
+}
+function drawOrb(i, j, t, bar) {
+  const K = arcCtrl(i, j), s = easeIO(clamp(t));
+  ctx.save();
+  for (let k = 9; k >= 0; k--) {
+    const sk = Math.max(0, s - k * 0.024), pos = bez(...K, sk), c = lightQuad(pos, k ? 1 - k * 0.045 : 1);
+    quadPath(c);
+    if (k) { ctx.fillStyle = rgba(bar[1], 0.26 * (1 - k / 10)); ctx.fill(); continue; }
+    const m = P(pos), g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, Math.hypot(c[0].x - m.x, c[0].y - m.y) || 1);
+    g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.55, rgba(bar[1], 0.9)); g.addColorStop(1, rgba(bar[2], 0.8));
+    ctx.shadowColor = rgba(bar[2], 0.95); ctx.shadowBlur = 28; ctx.fillStyle = g; ctx.fill();
+    ctx.shadowBlur = 0; ctx.lineWidth = 1.4; ctx.strokeStyle = rgba(bar[0], 0.95); ctx.stroke();
+  }
+  ctx.restore();
+}
+/* trayecto del bloque: se levanta (0–22 %), viaja (22–80 %) y se posa sobre su imagen (80–100 %) */
+function blockPos(o, t) {
+  const w = G.w, [ui, vi] = cellUV('x', S.ord.x[o.i]), [uj, vj] = cellUV('y', S.ord.y[o.j]);
+  const sx = 1, sy = 1, hL = 0.6 + TH, rest = TH * 1.5 + o.stack * TH;   /* siempre por delante, pegadas al ladrillo y entre sí */
+  if (t < 0.1) return W3('x', ui, vi, w, hL * sx * easeIO(t / 0.1));
+  const A0 = W3('x', ui, vi, w, hL * sx), B0 = W3('y', uj, vj, w, hL * sy);
+  if (t < 0.85) {
+    const d = Math.hypot(B0[0] - A0[0], B0[1] - A0[1], B0[2] - A0[2]);
+    const c1 = W3('x', ui, vi, w, (hL + d * 0.3) * sx), c2 = W3('y', uj, vj, w, (hL + d * 0.3) * sy); c1[2] += d * 0.12; c2[2] += d * 0.12;
+    return bez(A0, c1, c2, B0, easeIO((t - 0.1) / 0.75));
+  }
+  return W3('y', uj, vj, w, lerp(hL * sy, rest, easeIO((t - 0.85) / 0.15)));
+}
+
+/* ======================================================================
+   ESTILOS SEGÚN FASE Y ETAPA (mismas 6 etapas del juego 1)
+   ====================================================================== */
+let LD = null, IMG = [];   /* IMG = f(A) en el modo «Imagen de un conjunto» */
+/* velocidad de las animaciones de luz y bloques (control «Velocidad» de la barra del dibujo) */
+let SPD = 0.3; const sl = ms => ms / SPD;
+const BLK_LIFT = 600, IMG_LIFT = 200;   /* espera antes de despegar: etapa 6 (alumbra la vecindad) / imagen de un conjunto */         /* etapa 6 (con o sin flechas): primero alumbra la vecindad, luego despegan las copias */
+const lightMode = () => !S.arrows;
+function nodeStyle(side, i, now) {
+  const st = { bar: BAR[side === 'x' ? C.blue : C.orange], alpha: 1, glow: 0, ring: null };
+  if (S.phase === 4 && S.sel !== null && LD) {
+    const s = S.stage, a = S.sel, inP = LD.punct.includes(i), t = now - A.stageT, lm = lightMode();
+    if (side === 'x') {
+      if (i === a) {
+        st.bar = BAR[C.gold];
+        if (s === 1) st.glow = 1;
+        else if (lm && s >= 3) {   /* sin flechas: la pieza elegida pasa de amarillo a rojo, sin alumbrar */
+          st.bar = mixBar(BAR[C.gold], BAR[C.red], s === 3 ? easeOut(clamp(t / sl(800))) : 1);
+          st.alpha = s === 6 ? 1 : 0.9; st.glow = s === 6 ? (t < sl(BLK_LIFT) ? clamp(t / 250) : 0.2) : 0;
+        } else if (s === 6) st.glow = t < sl(BLK_LIFT) ? clamp(t / 250) : 0.2;
+        else st.alpha = 0.6;
+      } else if (inP) {
+        if (lm && s === 3) { const dep = A.depart.get(i) ?? 1e15; st.glow = now < dep ? 1 : clamp(1 - (now - dep) / 350); st.alpha = now < dep ? 1 : lerp(1, 0.6, clamp((now - dep) / 500)); }
+        else if (s === 6) st.glow = t < sl(BLK_LIFT) ? clamp(t / 250) : 0.2;
+        else { st.glow = (s <= 2 || s === 6) ? 1 : 0; st.alpha = s >= 3 && s <= 5 ? 0.6 : 1; }
+      } else st.alpha = 0.18;
+    } else {
+      if (s <= 2) st.alpha = 0.18;
+      else if (s === 3) {
+        const on = LD.imgPunct.includes(i), arr = A.arrive.get(i);
+        const k = !on ? 0 : !lm ? 1 : arr === undefined ? 0 : clamp((now - arr) / 180);
+        st.alpha = lerp(0.18, 1, k); st.glow = k + (on && lm && arr !== undefined ? 0.6 * pulse(arr) : 0);
+      }
+      else if (s === 4) { const on = LD.union.includes(i); st.alpha = on ? 1 : 0.18; st.glow = on ? 1 : 0; }
+      else if (s === 5) { const on = LD.lim.includes(i); st.alpha = on ? 1 : LD.union.includes(i) ? 0.45 : 0.15; st.glow = on ? 1 : 0; if (on) st.ring = LD.ok ? C.green : C.red; }
+      else {
+        const on = LD.imgStar.includes(i), ld = A.land.get(i);
+        const k = !on ? 0 : ld === undefined ? 0 : clamp((now - ld) / 220);
+        st.alpha = lerp(0.18, 1, k); st.glow = k;
+      }
+    }
+  }
+  if (S.phase === 4 && S.mode === 'img' && (S.imgSet.length || lasso)) {
+    const t = now - A.stageT, lm = lightMode();
+    if (side === 'x') {
+      const live = lasso && lasso.set.has(i), on = live || (!lasso && S.imgSet.includes(i));
+      st.alpha = on ? 1 : 0.25;
+      st.glow = !on ? 0 : live ? 0.8 : t < sl(IMG_LIFT) ? clamp(t / 150) : 0.25;
+      if (live) st.ring = C.gold;
+    } else {
+      const on = !lasso && IMG.includes(i), ld = A.land.get(i);
+      const k = !on ? 0 : ld === undefined ? 0 : clamp((now - ld) / 220);
+      st.alpha = lerp(0.25, 1, k); st.glow = k;
+    }
+  }
+  if (S.phase === 3 && side === 'x' && S.pending === i) { st.bar = BAR[C.gold]; st.ring = C.gold; st.glow = Math.max(st.glow, 0.5); }
+  if (S.phase === 3 && side === 'y' && S.pending !== null && S.map[S.pending] === i) st.ring = C.gold;   /* su imagen actual */
+  if (S.focus && S.focus !== side) st.alpha *= 0.35;
+  st.glow = Math.max(st.glow, pulse(A.flash.get(side + i) ?? -1e9));
+  return st;
+}
+function edgeStyle(side, a, b, bad) {
+  const st = { color: C.edge, alpha: 0.8, width: 2 };
+  if (side === 'x' && bad && (S.phase === 3 || (S.phase === 4 && S.sel === null))) { st.color = C.red; st.alpha = 0.9; st.width = 2.6; }
+  if (S.phase === 4 && S.sel !== null && LD) {
+    const s = S.stage;
+    if (side === 'x') {
+      const inc = a === S.sel || b === S.sel;
+      if (inc && (s <= 2 || s === 6)) { st.color = C.edgeLit; st.alpha = 1; st.width = 2.8; }
+      else st.alpha = inc ? 0.45 : 0.1;
+    } else {
+      const inc = LD.imgPunct.includes(a) || LD.imgPunct.includes(b);
+      if (s === 4 && inc) { st.color = C.edgeLit; st.alpha = 1; st.width = 2.8; }
+      else if (s === 5 && inc) st.alpha = 0.4;
+      else st.alpha = 0.1;
+    }
+  }
+  if (S.focus && S.focus !== side) st.alpha *= 0.35;
+  return st;
+}
+function arrowStyle(i) {
+  const st = { color: C.goldA, alpha: 0.85, width: 2.2 };
+  if (S.phase === 3 && S.pending === i) { st.alpha = 1; st.width = 3; }
+  if (S.phase === 4 && S.sel !== null && LD) {
+    const s = S.stage, a = S.sel, inP = LD.punct.includes(i);
+    if (s <= 2) st.alpha = 0.06;
+    else if (s === 3) { if (inP) { st.color = C.gold; st.alpha = 1; st.width = 3; } else if (i === a) { st.color = C.red; st.alpha = 0.42; st.width = 2.4; } else st.alpha = 0.06; }
+    else if (s <= 5) { if (inP) st.alpha = 0.4; else if (i === a) { st.color = C.red; st.alpha = 0.22; } else st.alpha = 0.04; }
+    else { if (i === a) { st.color = C.red; st.alpha = 1; st.width = 3.2; } else if (inP) { st.color = C.gold; st.alpha = 1; st.width = 3; } else st.alpha = 0.06; }
+  }
+  if (S.phase === 4 && S.mode === 'img' && S.imgSet.length && !lasso) {
+    if (S.imgSet.includes(i)) { st.color = C.gold; st.alpha = 1; st.width = 3; } else st.alpha = 0.06;
+  }
+  return st;
+}
+
+/* ---------- cuadro ---------- */
+let BAD = new Set();
+let lastAct = 0;   /* último toque, tecla o rueda: durante un rato se dibuja a ritmo completo */
+['pointerdown', 'pointermove', 'wheel', 'keydown', 'click'].forEach(t => root.addEventListener(t, () => { lastAct = performance.now(); }, { capture: true, passive: true }));
+window.addEventListener('resize', () => { lastAct = performance.now(); });
+function frame() {
+  requestAnimationFrame(frame);
+  if (root.hidden || !onScreen) return;
+  const t0 = performance.now();
+  const busy = t0 - lastAct < 1500 + sl(1200) || cam.tgt || drag || lasso || stroke || A.orbs.some(o => t0 < o.t0 + o.dur + 300);
+  frame.k = (frame.k || 0) + 1; if (!busy && frame.k % 3) return;
+  resize(); if (!W) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const now = performance.now();
+  if (S.phase === 1) {
+    ctx.fillStyle = '#8b8ba0'; ctx.textAlign = 'center';
+    ctx.font = '26px ' + FONT_R; ctx.fillText('Elige el lado de cada rejilla', W / 2, H / 2 - 14);
+    ctx.font = '17px ' + FONT_R; ctx.fillStyle = '#62627a';
+    ctx.fillText('y pulsa «Crear rejillas»: luego dibuja los moldes pulsando o arrastrando sobre las casillas.', W / 2, H / 2 + 20);
+    ctx.textAlign = 'start'; return;
+  }
+  geomStep(now); fitS = fitScale(G.w);
+  camStep(Math.min(50, now - (frame.last || now))); frame.last = now;
+  for (const side of ['x', 'y']) { const n = sideN(side); TQ[side] = []; for (let c = 0; c < n * n; c++) TQ[side].push(tileQuad(side, c)); }
+  const items = [];
+  /* copia posada bajo el cursor (la más cercana a la cámara): se mira a través y su origen en X brilla como las copias */
+  let peekJ = -1, peekD = Infinity; const peekSrc = new Set();
+  if (peekXY && !drag && !lasso) for (const o of A.orbs) {
+    if (o.kind !== 'block' || now < o.t0 + o.dur || o.j >= NY()) continue;
+    const q = P(blockPos(o, 1));
+    if (Math.hypot(q.x - peekXY[0], q.y - peekXY[1]) < q.s * HT * 1.15 && q.d < peekD) { peekD = q.d; peekJ = o.j; }
+  }
+  if (peekJ >= 0) for (const o of A.orbs) if (o.kind === 'block' && o.j === peekJ && now >= o.t0 + o.dur) peekSrc.add(o.i);
+  cv.classList.toggle('peek', peekJ >= 0);
+  /* casillas vacías y piezas (nodos) */
+  for (const side of ['x', 'y']) {
+    const n = sideN(side);
+    for (let c = 0; c < n * n; c++) {
+      const T = TQ[side][c], i = S.inv[side][c], ap = clamp((now - A.gridBorn - c * Math.min(22, 600 / (n * n))) / 320);
+      if (i < 0) {
+        const hov = S.phase === 2 && S.hover && S.hover.side === side && S.hover.cell === c;
+        let a = (S.phase === 2 ? 0.34 : 0.2) * ap; if (S.focus && S.focus !== side) a *= 0.35;
+        items.push({ d: T.d + 0.05, draw: () => emptyCell(T, side, a, hov) });
+      } else {
+        const st = nodeStyle(side, i, now), src = side === 'x' && peekSrc.has(i);
+        if (src) { st.alpha = 1; st.glow = 0.75 + 0.25 * Math.sin(now / 420 + i); }   /* mismo brillo que las copias posadas */
+        const B = brickAt(side, c), r = Math.floor(c / n), k = c % n, inv = S.inv[side];
+        const open = [r === 0 || inv[c - n] < 0, k === n - 1 || inv[c + 1] < 0, r === n - 1 || inv[c + n] < 0, k === 0 || inv[c - 1] < 0];   /* arriba, derecha, abajo, izquierda */
+        items.push({ d: B.mid.d, draw: () => {
+          if (src) {   /* el mismo halo de luz que llevan las copias */
+            const R = B.m.s * TS * 1.25, g = ctx.createRadialGradient(B.m.x, B.m.y, R * 0.2, B.m.x, B.m.y, R);
+            g.addColorStop(0, rgba(st.bar[2], 0.55 * st.glow)); g.addColorStop(1, rgba(st.bar[2], 0));
+            ctx.save(); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(B.m.x, B.m.y, R, 0, 7); ctx.fill(); ctx.restore();
+          }
+          drawBrick(B.back, B.front, st.bar, st.alpha * ap, st.glow, open);
+          if (S.order) label(B.vis, B.m, side, i, st.alpha * ap);
+          if (st.ring) ringQuad({ c: B.vis, m: B.m }, st.ring);
+        } });
+      }
+    }
+  }
+  /* aristas del molde entre fichas puestas: la misma unión, encima de sus dos piezas */
+  for (const side of ['x', 'y']) {
+    for (const [a, b] of L.pairs(S.ed[side])) {
+      const [ua, va] = cellUV(side, S.ord[side][a]), [ub, vb] = cellUV(side, S.ord[side][b]);
+      const st = edgeStyle(side, a, b, side === 'x' && BAD.has(L.key(a, b)));
+      if (st.color === C.edge) continue;   /* sin uniones grises: el lado compartido solo se ve cuando se alumbra */
+      /* el lado que comparten los dos ladrillos, en su cara frontal */
+      const mu = (ua + ub) / 2, mv = (va + vb) / 2, hz = Math.abs(ub - ua) > Math.abs(vb - va), fo = visOff(side);
+      const pr = easeOut(clamp((now - (A.born.get(side + L.key(a, b)) ?? -1e9)) / 320));
+      if (Math.abs(ub - ua) > 0.01 && Math.abs(vb - va) > 0.01) {   /* vecinas en diagonal: se alumbra la esquina que comparten */
+        const K = P(W3(side, mu, mv, G.w, fo));
+        items.push({ d: K.d - 0.11, draw: () => {
+          ctx.save(); ctx.globalAlpha = st.alpha; ctx.fillStyle = st.color;
+          ctx.shadowColor = st.color === C.red ? 'rgba(252,98,85,.95)' : 'rgba(255,240,210,.85)'; ctx.shadowBlur = 12;
+          ctx.beginPath(); ctx.arc(K.x, K.y, (st.color === C.red ? 2.2 : st.width + 1.6) * pr, 0, 7); ctx.fill(); ctx.fill(); ctx.restore();
+        } });
+        continue;
+      }
+      const A3 = P(W3(side, hz ? mu : mu - HT, hz ? mv - HT : mv, G.w, fo)), B3 = P(W3(side, hz ? mu : mu + HT, hz ? mv + HT : mv, G.w, fo));
+      const dT = Math.min(A3.d, B3.d) - 0.05;   /* siempre encima de sus dos ladrillos */
+      items.push({ d: dT - 0.06, draw: () => {
+        ctx.save(); ctx.globalAlpha = st.alpha; ctx.strokeStyle = st.color; ctx.lineWidth = st.width; ctx.lineCap = 'round';
+        ctx.shadowColor = st.color === C.red ? 'rgba(252,98,85,.95)' : 'rgba(255,240,210,.85)'; ctx.shadowBlur = st.color === C.red ? 6 : 12; ctx.lineWidth = st.color === C.red ? 1.4 : st.width + 1.2;   /* rojas finas (pedido de John) */
+        ctx.beginPath(); ctx.moveTo(A3.x, A3.y); ctx.lineTo(A3.x + (B3.x - A3.x) * pr, A3.y + (B3.y - A3.y) * pr); ctx.stroke(); ctx.stroke(); ctx.restore();
+      } });
+    }
+  }
+  /* enlaces de f (solo con «Flechas») */
+  if (S.phase >= 3 && S.arrows) {
+    for (let i = 0; i < NX(); i++) {
+      const j = S.map[i]; if (!Number.isInteger(j)) continue;
+      const pts = arcPts(i, j), st = arrowStyle(i), pr = easeOut(clamp((now - (A.arrowBorn[i] ?? -1e9)) / 560));
+      let d = 0; for (const p of pts) d += P(p).d; d /= pts.length;
+      items.push({ d, draw: () => {
+        if (st.color === C.red && st.alpha > 0.9) { ctx.save(); ctx.shadowColor = 'rgba(252,98,85,.8)'; ctx.shadowBlur = 10; drawCurve(pts, st.color, st.alpha, st.width, pr); ctx.restore(); }
+        else drawCurve(pts, st.color, st.alpha, st.width, pr);
+      } });
+    }
+  }
+  /* luces que viajan y bloques que se levantan */
+  for (const o of A.orbs) {
+    const t = (now - o.t0) / o.dur; if (t < 0 || o.i >= NX() || o.j >= NY()) continue;
+    if (o.kind === 'orb') { if (t < 1) items.push({ d: -1e6, draw: () => drawOrb(o.i, o.j, t, o.bar) }); continue; }
+    const pos = blockPos(o, Math.min(1, t)), q = P(pos), see = t >= 1 && o.j === peekJ;
+    const glow = see ? 0 : t < 1 ? 1 : 0.75 + 0.25 * Math.sin(now / 420 + o.i);
+    items.push({ d: q.d - 0.4 - o.stack * 0.01, draw: () => drawBox(pos, o.bar, see ? 0.12 : 1, glow, 'x', o.i) });
+  }
+  if (lasso && lasso.pts.length > 1) items.push({ d: -2e6, draw: () => {
+    const p = lasso.pts, closed = lassoClosed();
+    ctx.save(); ctx.strokeStyle = C.gold; ctx.lineWidth = 2; ctx.setLineDash([7, 6]); ctx.lineDashOffset = -now / 30; ctx.globalAlpha = 0.9;
+    ctx.beginPath(); ctx.moveTo(p[0][0], p[0][1]); for (const q of p) ctx.lineTo(q[0], q[1]); if (closed) ctx.closePath(); ctx.stroke();
+    if (closed) { ctx.fillStyle = 'rgba(244,211,69,0.08)'; ctx.fill(); }
+    ctx.restore();
+  } });
+  A.orbs = A.orbs.filter(o => o.kind === 'block' || now < o.t0 + o.dur);
+  items.sort((a, b) => b.d - a.d);
+  for (const it of items) it.draw();
+}
+
+/* ---------- elegir casillas ---------- */
+function pickCell(mx, my, sideOnly, nodesOnly) {
+  let best = null;
+  for (const side of ['x', 'y']) {
+    if (sideOnly && side !== sideOnly) continue;
+    (TQ[side] || []).forEach((T, c) => {
+      const i = S.inv[side][c]; if (nodesOnly && !(i >= 0)) return;
+      if (inQuad(T.c, mx, my) && (!best || T.d < best.d)) best = { side, cell: c, i, d: T.d };
+    });
+  }
+  return best;
+}
+/* el molde lo da la rejilla: dos piezas elegidas son vecinas si sus casillas comparten un lado o una esquina
+   (la diagonal cuenta, decisión de John 2026-12-04) */
+function gridMold(side, now) {
+  const n = sideN(side), inv = S.inv[side], es = new Set();
+  S.ord[side].forEach((c, i) => {
+    const r = Math.floor(c / n), k = c % n, nb = [];
+    if (k + 1 < n) nb.push(c + 1);
+    if (r + 1 < n) { nb.push(c + n); if (k + 1 < n) nb.push(c + n + 1); if (k > 0) nb.push(c + n - 1); }
+    nb.forEach(d => { const j = inv[d]; if (j >= 0) { const k = L.key(i, j); es.add(k); if (now !== undefined && !S.ed[side].has(k)) A.born.set(side + k, now); } });
+  });
+  S.ed[side] = es;
+}
+/* trazo del paso 2: cada casilla nueva es el siguiente nodo (el orden del trazo numera las piezas) */
+let stroke = null, drag = null, peekXY = null;   /* peekXY: cursor sobre el lienzo (para mirar a través de las copias) */
+/* modo «Imagen de un conjunto»: con el cursor presionado se eligen las piezas de X por las que pasa
+   el puntero; si el trazo se cierra (termina cerca de donde empezó), también las que quedan encerradas */
+let lasso = null;
+const lassoClosed = () => { const p = lasso.pts; if (p.length < 8) return false; const [a, b] = [p[0], p[p.length - 1]]; let len = 0; for (let k = 1; k < p.length; k++) len += Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]); return Math.hypot(a[0] - b[0], a[1] - b[1]) < Math.max(45, len * 0.12); };
+function inPoly(p, x, y) { let c = false; for (let k = 0, j = p.length - 1; k < p.length; j = k++) { const [xi, yi] = p[k], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function lassoTo(mx, my) {
+  const [lx, ly] = lasso.pts[lasso.pts.length - 1], n = Math.max(1, Math.ceil(Math.hypot(mx - lx, my - ly) / 4));
+  for (let k = 1; k <= n; k++) { const h = pickCell(lx + (mx - lx) * k / n, ly + (my - ly) * k / n, 'x', true); if (h && !lasso.set.has(h.i)) { lasso.set.add(h.i); A.flash.set('x' + h.i, performance.now()); } }
+  lasso.pts.push([mx, my]);
+}
+function lassoEnd() {
+  if (lassoClosed()) S.ord.x.forEach((c, i) => { const T = TQ.x[c]; if (T && inPoly(lasso.pts, T.m.x, T.m.y)) lasso.set.add(i); });
+  S.imgSet = [...lasso.set].sort((p, q) => p - q); lasso = null; S.armed = false;   /* elegido: ahora se gira libre; «Jugar» arma otra ronda */
+  render(); imgEnter(performance.now());
+}
+/* animación de la imagen: primero alumbran las piezas de A; luego sus copias-ladrillo viajan y se posan en f(A) */
+function imgEnter(now) {
+  A.stageT = now; A.orbs = A.orbs.filter(o => o.free); A.land.clear();
+  if (!S.imgSet.length) return;
+  const stack = new Map(), gap = sl(Math.min(60, 500 / S.imgSet.length));
+  S.imgSet.forEach((i, k) => {
+    const j = S.map[i], sk = stack.get(j) || 0, t0 = now + sl(IMG_LIFT) + k * gap, dur = sl(1200);
+    stack.set(j, sk + 1); A.land.set(j, Math.min(A.land.get(j) ?? 1e15, t0 + dur * 0.97));
+    A.orbs.push({ kind: 'block', i, j, t0, dur, stack: sk, bar: BAR[C.blue] });
+  });
+}
+function visit(h) {
+  const side = h.side, now = performance.now();
+  let i = S.inv[side][h.cell];
+  if (i < 0) { S.ord[side].push(h.cell); reindex(); i = S.ord[side].length - 1; A.flash.set(side + i, now); gridMold(side, now); }
+  stroke.prev = i; stroke.last = h.cell; render();
+}
+function strokeTo(mx, my) {
+  const dx = mx - stroke.lx, dy = my - stroke.ly, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 4));
+  for (let k = 1; k <= n; k++) {
+    const h = pickCell(stroke.lx + dx * k / n, stroke.ly + dy * k / n, stroke.side);
+    if (h && h.cell !== stroke.last) { stroke.moved = true; visit(h); }
+  }
+  stroke.lx = mx; stroke.ly = my;
+}
+/* quitar un nodo: los de después bajan un número y sus aristas se renumeran */
+function removeNode(side, i) {
+  S.ord[side].splice(i, 1); reindex(); gridMold(side); A.flash.clear(); A.born.clear(); render();
+}
+const local = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => {
+  const [mx, my] = local(e); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  if (e.button === 2 || e.ctrlKey || e.shiftKey) { drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false, orbit: true }; return; }
+  if (S.phase === 4 && S.mode === 'img' && S.armed) { lasso = { pts: [[mx, my]], set: new Set() }; A.orbs = A.orbs.filter(o => o.free); lassoTo(mx, my); render(); return; }
+  if (S.phase === 2) {
+    const h = pickCell(mx, my);
+    if (h) { stroke = { side: h.side, prev: null, last: null, moved: false, existed: h.i >= 0, start: h, lx: mx, ly: my }; visit(h); return; }
+  }
+  drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false };
+});
+cv.addEventListener('pointermove', e => {
+  const [mx, my] = local(e);
+  if (stroke) { strokeTo(mx, my); return; }
+  if (lasso) { lassoTo(mx, my); return; }
+  peekXY = S.phase === 4 ? [mx, my] : null;
+  if (!drag) {
+    if (S.phase === 2) {
+      const h = pickCell(mx, my), key = h ? h.side + h.cell : '';
+      if (key !== (S.hover ? S.hover.side + S.hover.cell : '')) S.hover = h;
+      cv.classList.toggle('paint', !!h); cv.classList.remove('hover');
+    } else if (S.phase > 2) cv.classList.toggle('hover', !!pickCell(mx, my, null, true));
+    return;
+  }
+  if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 5) { drag.moved = true; cv.classList.add('drag'); }
+  if (drag.moved) { cam.tgt = null; cam.yaw += (e.clientX - drag.x) * 0.0075; cam.pitch = Math.max(-1.3, Math.min(1.3, cam.pitch + (e.clientY - drag.y) * 0.0075)); }
+  drag.x = e.clientX; drag.y = e.clientY;
+});
+cv.addEventListener('pointerup', e => {
+  if (lasso) { lassoEnd(); return; }
+  if (stroke) {
+    const s = stroke; stroke = null;
+    if (!s.moved && s.existed) removeNode(s.side, S.inv[s.side][s.start.cell]);   /* pulsar un nodo sin arrastrar lo quita */
+    return;
+  }
+  if (drag && !drag.moved && !drag.orbit) { const [mx, my] = local(e); onClick(mx, my); }
+  drag = null; cv.classList.remove('drag');
+});
+cv.addEventListener('pointercancel', () => { stroke = null; drag = null; if (lasso) lassoEnd(); cv.classList.remove('drag'); });
+cv.addEventListener('pointerleave', () => { peekXY = null; if (S.hover) { S.hover = null; } });
+cv.addEventListener('contextmenu', e => e.preventDefault());   /* el clic derecho gira la vista */
+cv.addEventListener('wheel', e => { e.preventDefault(); if (S.phase === 1) return; if (cam.tgt) camTo(cam.tgt, true); cam.zoom = Math.max(0.4, Math.min(4, cam.zoom * Math.exp(-e.deltaY * 0.0015))); }, { passive: false });
+cv.addEventListener('dblclick', e => { const [mx, my] = local(e); if (S.phase > 1 && !pickCell(mx, my)) camTo(viewForPhase()); });
+
+function onClick(mx, my) {
+  if (S.phase < 3) return;
+  const h = pickCell(mx, my, null, true), now = performance.now();
+  if (S.phase === 3) {
+    if (!h) { S.pending = null; return render(); }
+    if (h.side === 'x') { S.pending = S.pending === h.i ? null : h.i; if (S.pending !== null) A.flash.set('x' + h.i, now); return render(); }
+    if (S.pending !== null) {   /* a mano: pieza de X y luego su pieza de Y; las dos se alumbran */
+      const i = S.pending; S.map[i] = h.i; A.arrowBorn[i] = now; A.flash.set('x' + i, now);
+      if (S.arrows) A.flash.set('y' + h.i, now);
+      else { A.orbs.push({ kind: 'orb', i, j: h.i, t0: now, dur: sl(850), bar: BAR[C.blue], free: true }); A.flash.set('y' + h.i, now + sl(850)); }
+      S.pending = null; render();
+    }
+    return;
+  }
+  if (S.phase === 4) {
+    if (!S.armed) return;   /* ronda terminada: pulsa «Jugar» para otra */
+    if (h && h.side === 'x') {
+      if (S.sel === h.i) S.stage = S.stage % 6 + 1;   /* cada clic avanza la lectura; tras la 6.ª vuelve a empezar */
+      else { S.sel = h.i; S.stage = 1; }
+    } else if (!h) { S.sel = null; S.stage = 0; }
+    else return;
+    if (S.stage === 6) S.armed = false;   /* llegó a la etapa 6: queda libre para girar y mirar */
+    render(true); stageEnter(now);
+  }
+}
+/* al entrar a una etapa sin flechas: programa las luces (etapa 3) o los bloques (etapa 6) */
+function stageEnter(now) {
+  A.stageT = now; A.orbs = A.orbs.filter(o => o.free); A.depart.clear(); A.arrive.clear(); A.land.clear();
+  if (!LD) return;
+  if (S.stage === 3 && lightMode()) {
+    const n = LD.punct.length, gap = sl(Math.min(170, 1200 / Math.max(1, n)));
+    LD.punct.forEach((i, k) => {
+      const t0 = now + sl(350) + k * gap, dur = sl(1150), j = S.map[i];
+      A.depart.set(i, t0); A.arrive.set(j, Math.min(A.arrive.get(j) ?? 1e15, t0 + dur));
+      A.orbs.push({ kind: 'orb', i, j, t0, dur, bar: BAR[C.blue] });
+    });
+  }
+  if (S.stage === 6) {
+    const stack = new Map(), n = LD.star.length, gap = sl(Math.min(150, 1000 / Math.max(1, n)));
+    /* la elegida va de última: su bloque rojo queda encima de la pila */
+    [...LD.punct, LD.a].forEach((i, k) => {
+      const j = S.map[i], sk = stack.get(j) || 0, t0 = now + sl(BLK_LIFT) + k * gap, dur = sl(1200);
+      stack.set(j, sk + 1); A.land.set(j, Math.min(A.land.get(j) ?? 1e15, t0 + dur * 0.97));
+      A.orbs.push({ kind: 'block', i, j, t0, dur, stack: sk, bar: i === LD.a ? BAR[C.red] : BAR[C.blue] });
+    });
+  }
+}
+
+/* ======================================================================
+   PANELES Y PASOS
+   ====================================================================== */
+const complete = () => NX() > 0 && S.map.length === NX() && S.map.every(Number.isInteger);
+function moldHtml(side) {
+  const n = S.ord[side].length, M = '\\mathcal{M}_' + side.toUpperCase();
+  if (!n) return tex(M + ' = \\varnothing') + ' <span class="muted">(sin nodos)</span>';
+  const parts = L.moldParts(n, S.ed[side]), cap = 60;
+  const shown = parts.slice(0, cap).map(m => tex('\\{' + m.map(i => nm(side, i)).join(',') + '\\}')).join(', ');
+  return tex(M + ' =') + ' ' + tex('\\{') + ' ' + shown + (parts.length > cap ? ', ' + tex('\\dots') : '') + ' ' + tex('\\}');
+}
+let prevStage = 0, prevSel = null;
+function render(fromPlay) {
+  BAD = new Set(complete() ? L.failures(S.ed.x, S.ed.y, S.map).map(([a, b]) => L.key(a, b)) : []);
+  LD = S.phase === 4 && S.sel !== null ? L.local(S.sel, NY(), S.ed.x, S.ed.y, S.map) : null;
+  IMG = L.uniq(S.imgSet.map(i => S.map[i]));
+  $$('.step').forEach(el => {
+    const n = +el.dataset.step;
+    el.classList.toggle('active', n === S.phase);
+    el.classList.toggle('locked', n > S.phase && !(n === 4 && S.phase === 3 && complete()));
+  });
+  ['t2nx', 't2ny', 't2create'].forEach(id => { $('#' + id).disabled = S.phase !== 1; });
+  ['t2snake', 't2chess', 't2clrX', 't2clrY'].forEach(id => { $('#' + id).disabled = S.phase !== 2; });
+  $('#t2define').disabled = !(S.phase === 2 && NX() > 0 && NY() > 0);
+  ['t2constBtn', 't2defMap', 't2back', 't2resetMap'].forEach(id => { $('#' + id).disabled = S.phase !== 3; });
+  $('#t2backSets').disabled = S.phase !== 2; $('#t2backFun').disabled = S.phase !== 4;
+  $('#t2play').disabled = !((S.phase === 3 || (S.phase === 4 && !S.armed)) && complete());
+  $('#t2play').textContent = S.phase === 4 ? '▶ Jugar otra vez' : '▶ Jugar';
+  $('#t2stepBack').disabled = !(S.phase === 4 && (S.mode === 'img' ? S.imgSet.length : S.sel !== null));
+  [['lim', '#t2modeLim'], ['img', '#t2modeImg']].forEach(([m, id]) => { $(id).classList.toggle('on', S.mode === m); $(id).disabled = !(S.phase >= 3 && complete()); });
+  $('#t2defMap').innerHTML = NY() >= NX() ? 'Embebimiento' : 'Identidad módulo ' + tex('|Y|');
+  $('#t2view').textContent = S.view3d ? 'Cambiar vista 2D' : 'Cambiar vista 3D';
+  ['x', 'y'].forEach(s => { const b = $('#t2foc' + s.toUpperCase()); b.classList.toggle('on', S.focus === s); b.setAttribute('aria-pressed', String(S.focus === s)); b.disabled = S.phase === 1; });
+  $('#t2home').disabled = S.phase === 1;
+  const ar = $('#t2arrows'); ar.classList.toggle('on', S.arrows); ar.setAttribute('aria-pressed', String(S.arrows)); ar.disabled = S.phase < 3;
+  const od = $('#t2order'); od.classList.toggle('on', S.order); od.setAttribute('aria-pressed', String(S.order)); od.disabled = S.phase === 1;
+  const cst = complete() && S.map.every(v => v === S.map[0]);
+  $('#t2constVal').classList.toggle('set', cst);
+  $('#t2constVal').innerHTML = tex(cst ? nm('y', S.map[0]) : 'y_i');
+  $('#t2molds').innerHTML = S.phase === 1 ? '<span class="muted">Aún no hay rejillas; por tanto aún no hay molde.</span>' : moldHtml('x') + '<br>' + moldHtml('y');
+  funHtml(); guide(); panels(fromPlay); status();
+  prevStage = S.stage; prevSel = S.sel;
+}
+function funHtml() {
+  const el = $('#t2fun');
+  if (S.phase < 3) { el.innerHTML = '<span class="muted">Se define después de los moldes, con «Definir función».</span>'; return; }
+  const cap = 40, n = NX();
+  el.innerHTML = L.range(Math.min(n, cap)).map(i => tex(nm('x', i) + '\\mapsto ' + (Number.isInteger(S.map[i]) ? nm('y', S.map[i]) : '\\,?'))).join(', ') +
+    (n > cap ? ', ' + tex('\\dots') : '') + (S.arrows ? '' : '<div class="muted">Flechas ocultas: pulsa «Flechas» para verlas.</div>');
+}
+function guide() {
+  const g = $('#t2guide'), k = s => tex(s);
+  if (S.phase === 1) { g.innerHTML = '<b>Paso 1.</b> Escribe el lado de la rejilla de ' + k('X') + ' y de ' + k('Y') + ' (hasta 25) y pulsa «Crear rejillas».'; return; }
+  if (S.phase === 2) { g.innerHTML = '<b>Paso 2.</b> Pulsa una casilla o arrastra por varias: pon las fichas que usarás; el orden en que las pones las numera. El molde ya lo da la rejilla: son <b>vecinas</b> las casillas que comparten un lado o una esquina (la diagonal cuenta). Pulsar una ficha sin arrastrar la quita.'; return; }
+  if (S.phase === 3) {
+    g.innerHTML = '<b>Paso 3.</b> ' + (S.pending === null ? 'Pulsa una pieza de ' + k('X') + ' y después su pieza en ' + k('Y') + ', o usa «Constante» / «' + (NY() >= NX() ? 'Embebimiento' : 'Identidad módulo') + '».' : 'Ahora pulsa en ' + k('Y') + ' la imagen de ' + k(nm('x', S.pending)) + '.') +
+      (complete() ? ' <b>f está completa:</b> ya puedes jugar.' : '');
+    return;
+  }
+  if (S.mode === 'img') {
+    g.innerHTML = '<b>Imagen de un conjunto' + (S.arrows ? ' (con flechas)' : '') + '.</b> ' + (S.imgSet.length
+      ? k('A') + ' tiene ' + S.imgSet.length + (S.imgSet.length === 1 ? ' pieza' : ' piezas') + ' y ' + k('f(A)') + ', ' + IMG.length + '. Vuelve a arrastrar para elegir otro conjunto; Esc lo borra.'
+      : 'Con el cursor presionado pasa por piezas de ' + k('X') + ' o enciérralas con un lazo; al soltar, viajan a su imagen en ' + k('Y') + '.') + (S.armed ? '' : '<br><b>Ronda terminada:</b> arrastra para girar y mirar desde cualquier lado; «▶ Jugar otra vez» arma otra ronda.');
+    return;
+  }
+  const mode = S.arrows ? 'con flechas' : 'con luz';
+  if (S.sel === null) { g.innerHTML = '<b>¡A jugar ' + mode + '!</b> Pulsa una pieza de ' + k('X') + '; cada nuevo clic sobre ella avanza la lectura del límite.'; return; }
+  const a = nm('x', S.sel), P_ = '\\mathring{V}^{*}_{' + a + '}';
+  const t3 = S.arrows ? k('f(' + P_ + ')') + ': los enlaces de los vecinos hacia ' + k('Y') + '; en rojo tenue el de ' + k(a) + '.'
+                      : k('f(' + P_ + ')') + ': la luz de cada vecino viaja a su imagen en ' + k('Y') + '; ' + k(a) + ' pasa de amarillo a rojo.';
+  const t6 = S.arrows ? k(a) + ', su vecindad, ' + k('f(V^{*}_{' + a + '})') + ' y en rojo ' + k(a + '\\mapsto f(' + a + ')') + '.'
+                      : 'Los bloques de ' + k('V^{*}_{' + a + '}') + ' se levantan y se posan en ' + k('f(V^{*}_{' + a + '})') + '; en rojo el de ' + k(a) + '.';
+  const txt = ['', k('V^{*}_{' + a + '}') + ': ' + k(a) + ' y sus vecinos.', k(P_) + ': los vecinos, sin ' + k(a) + '.', t3,
+    k('\\bigcup_{y\\in f(' + P_ + ')} V^{*}_{y}') + ': todos los vecinos de esas imágenes.',
+    k('\\bigcap_{y\\in f(' + P_ + ')} V^{*}_{y}') + ' = el límite en ' + k(a) + '.', t6][S.stage];
+  g.innerHTML = '<b>' + S.stage + '/6</b> ' + txt + '<span class="dots">' + [1, 2, 3, 4, 5, 6].map(i => '<i class="' + (i <= S.stage ? 'f' : '') + '"></i>').join('') + '</span>' + (S.armed ? '' : '<br><b>Ronda terminada:</b> arrastra para girar y mirar desde cualquier lado; «▶ Jugar otra vez» arma otra ronda.');
+}
+function panels(fromPlay) {
+  const loc = $('#t2local'), lim = $('#t2limit'), card = $('#t2limCard'), title = $('#t2limTitle');
+  card.classList.remove('lit', 'ok'); title.textContent = 'Límite en el punto';
+  const lc = $('#t2localCard'); lc.classList.toggle('play', S.phase === 4);
+  if (LD && fromPlay) { lc.classList.remove('flash'); void lc.offsetWidth; lc.classList.add('flash'); }
+  const DEF = '<span class="muted">El juego se habilitará cuando la función esté definida por completo.</span>';
+  if (S.phase < 4) { loc.innerHTML = DEF; lim.innerHTML = '<span class="muted">' + (S.phase < 3 ? '—' : 'El cálculo local se habilita al completar ' + tex('f') + '.') + '</span>'; return; }
+  if (S.mode === 'img') {
+    lim.innerHTML = '<span class="muted">En este modo se mira la imagen de un conjunto; el límite se lee en el modo «Límite».</span>';
+    loc.innerHTML = S.imgSet.length ? '<div class="ln hot">' + tex('A =') + ' ' + setHtml(S.imgSet, 'x') + '</div><div class="ln hot">' + tex('f(A) =') + ' ' + setHtml(IMG, 'y') + '</div>'
+      : '<span class="muted">Arrastra sobre piezas de ' + tex('X') + ' o enciérralas para elegir ' + tex('A') + '.</span>';
+    return;
+  }
+  if (!LD) { loc.innerHTML = '<span class="muted">Pulsa una pieza de ' + tex('X') + ' para comenzar.</span>'; lim.innerHTML = '<span class="muted">—</span>'; return; }
+  const s = S.stage, a = nm('x', LD.a), Pn = '\\mathring{V}^{*}_{' + a + '}', fresh = fromPlay && (S.sel !== prevSel || s !== prevStage);
+  const ln = (html, stg, cls) => '<div class="ln ' + (stg === s ? (cls || 'hot') : '') + (fresh && stg === s ? ' new' : '') + '">' + html + '</div>';
+  let h = ln(tex('V^{*}_{' + a + '} =') + ' ' + setHtml(LD.star, 'x'), 1);
+  if (s >= 2) h += ln(tex(Pn + ' =') + ' ' + setHtml(LD.punct, 'x'), 2);
+  if (s >= 3) h += ln(tex('f(' + Pn + ') =') + ' ' + setHtml(LD.imgPunct, 'y'), 3);
+  if (s >= 4) h += ln(tex('\\bigcup\\limits_{y\\in f(' + Pn + ')} V^{*}_{y} =') + ' ' + setHtml(LD.union, 'y'), 4);
+  if (s >= 6) h += ln(tex('f(V^{*}_{' + a + '}) =') + ' ' + setHtml(LD.imgStar, 'y'), 6);
+  loc.innerHTML = h;
+  if (s < 5) { lim.innerHTML = '<span class="muted">Sigue pulsando ' + tex(a) + ' para llegar al límite.</span>'; return; }
+  card.classList.add('lit'); card.classList.toggle('ok', LD.ok); title.innerHTML = 'Límite en el punto ' + tex(a);
+  let l = ln(tex('\\lim\\limits_{x\\to ' + a + '} f(x) = \\bigcap\\limits_{y\\in f(' + Pn + ')} V^{*}_{y} =') + ' ' +
+    (LD.universe ? tex('Y') + ' <span class="muted">(índice vacío: ' + tex(a) + ' no tiene vecinos)</span>' : setHtml(LD.lim, 'y')), 5, LD.ok ? 'lim ok' : 'lim');
+  if (!LD.universe && !LD.lim.length) l += '<div class="muted">La intersección es vacía: no se alumbra nada.</div>';
+  if (s >= 6) l += ln(tex('f(' + a + ') = ' + nm('y', LD.fa)) + ' &nbsp; ' + (LD.ok ? '<span class="ok">' + tex('\\in') + ' límite ✓</span>' : '<span class="ko">' + tex('\\notin') + ' límite ✕</span>'), 6);
+  lim.innerHTML = l;
+}
+function status() {
+  const st = $('#t2status');
+  if (S.phase === 1) { st.className = 'status warn'; st.innerHTML = '<b>Esperando rejillas.</b> Elige cuántas casillas tiene cada lado de ' + tex('X') + ' y de ' + tex('Y') + '.'; return; }
+  if (S.phase === 2) { st.className = 'status warn'; st.innerHTML = '<b>Moldes en construcción.</b> ' + tex('|X| = ' + NX()) + ', ' + tex('|Y| = ' + NY()) + ' nodos elegidos.' + (NX() && NY() ? '' : '<small>Elige al menos una casilla en cada rejilla para definir la función.</small>'); return; }
+  if (!complete()) { st.className = 'status warn'; st.innerHTML = '<b>Función incompleta.</b> Faltan ' + S.map.filter(v => !Number.isInteger(v)).length + ' enlaces.'; return; }
+  const bad = L.failures(S.ed.x, S.ed.y, S.map), ax = L.adjacency(S.ed.x), ay = L.adjacency(S.ed.y);
+  const okPts = L.range(NX()).filter(a => L.local(a, NY(), S.ed.x, S.ed.y, S.map, ax, ay).ok).length;
+  const prop = '<small>Puntual: ' + tex('f(a)\\in\\lim_{x\\to a}f(x)') + ' en ' + okPts + ' de ' + NX() + ' puntos ' + ((okPts === NX()) === !bad.length ? '— coincide con la Proposición.' : '— ¡no coincide!') + '</small>';
+  if (!bad.length) { st.className = 'status good'; st.innerHTML = '<b><span class="sym-ok">✓</span> Función continua.</b> Ninguna adyacencia de ' + tex('\\mathcal{M}_X') + ' se rompe al llegar a ' + tex('Y') + '.' + prop; }
+  else {
+    const [a, b] = bad[0]; st.className = 'status bad';
+    st.innerHTML = '<b><span class="sym-ko">✕</span> Función no continua.</b> Testigo: ' + tex('\\{' + nm('x', a) + ',' + nm('x', b) + '\\}\\mapsto\\{' + nm('y', S.map[a]) + ',' + nm('y', S.map[b]) + '\\}\\notin\\mathcal{M}_Y') + '.' + prop;
+  }
+}
+
+/* ---------- acciones ---------- */
+function clearMap() { S.map = Array(NX()).fill(null); A.arrowBorn = []; A.orbs = []; }
+/* lanza las luces de todos los enlaces (sin flechas) o hace crecer las flechas */
+function showMap(stagger) {
+  const now = performance.now();
+  S.map.forEach((j, i) => {
+    const t0 = now + i * sl(stagger); A.arrowBorn[i] = t0;
+    if (!S.arrows && Number.isInteger(j)) { A.orbs.push({ kind: 'orb', i, j, t0, dur: sl(900), bar: BAR[C.blue], free: true }); A.flash.set('y' + j, t0 + sl(900)); }
+  });
+}
+$('#t2create').onclick = () => {
+  const nx = Math.max(1, Math.min(25, parseInt($('#t2nx').value, 10) || 10)), ny = Math.max(1, Math.min(25, parseInt($('#t2ny').value, 10) || 10));
+  $('#t2nx').value = nx; $('#t2ny').value = ny;
+  Object.assign(S, { phase: 2, nx, ny, ord: { x: [], y: [] }, ed: { x: new Set(), y: new Set() }, map: [], focus: null, pending: null, sel: null, stage: 0 });
+  reindex(); buildGeometry(); S.view3d = false; G.w = G.wTo = 0;
+  A.flash.clear(); A.born.clear(); A.orbs = []; A.gridBorn = performance.now();
+  resize(); if (W) fitS = fitScale(0); camTo(overview(), true); render();
+};
+$('#t2view').onclick = () => { setView(!S.view3d); render(); };
+/* llena una rejilla con las casillas que cumplen «keep» (todas, o intercaladas como un tablero de ajedrez), en orden de lectura */
+function fillSides(sides, keep) {
+  if (S.phase !== 2) return;
+  const now = performance.now();
+  for (const side of sides) {
+    const n = sideN(side), ord = [];
+    for (let c = 0; c < n * n; c++) if (keep(Math.floor(c / n), c % n)) ord.push(c);
+    S.ord[side] = ord; S.ed[side] = new Set();
+    ord.forEach((_, i) => A.flash.set(side + i, now + i * Math.min(40, 900 / ord.length)));
+  }
+  reindex(); sides.forEach(side => gridMold(side, now)); render();
+}
+/* «Usar todas ▾» y «Ajedrez ▾» (casillas intercaladas, la de arriba a la izquierda incluida): cada uno pregunta X, Y o ambas */
+[['#t2snake', '#t2allMenu', () => true], ['#t2chess', '#t2chessMenu', (r, k) => (r + k) % 2 === 0]].forEach(([btn, mid, keep]) => {
+  const m = $(mid);
+  $(btn).onclick = e => { e.stopPropagation(); if (S.phase !== 2) return; document.querySelectorAll('#t2allMenu, #t2chessMenu').forEach(o => { if (o !== m) o.hidden = true; }); m.hidden = !m.hidden; };
+  m.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; m.hidden = true; fillSides(b.dataset.s === 'xy' ? ['x', 'y'] : [b.dataset.s], keep); });
+  document.addEventListener('click', e => { if (!m.hidden && !e.target.closest(btn + ', ' + mid)) m.hidden = true; });
+});
+['x', 'y'].forEach(side => { $('#t2clr' + side.toUpperCase()).onclick = () => { if (S.phase !== 2) return; S.ord[side] = []; S.ed[side] = new Set(); reindex(); render(); }; });
+$('#t2define').onclick = () => {
+  if (!(NX() && NY())) return;
+  Object.assign(S, { phase: 3, pending: null, sel: null, stage: 0 }); clearMap();
+  render();   /* el juego 2 se queda en la vista que haya (2D por defecto): solo «Cambiar vista 3D» la cambia */
+};
+$('#t2back').onclick = () => { Object.assign(S, { phase: 2, pending: null, sel: null, stage: 0 }); A.orbs = []; render(); };
+/* volver al paso anterior: 2 → 1 (para cambiar el lado; «Crear rejillas» empieza de nuevo) y 4 → 3 (f se conserva) */
+$('#t2backSets').onclick = () => { if (S.phase !== 2) return; Object.assign(S, { phase: 1, focus: null, pending: null }); render(); };
+$('#t2backFun').onclick = () => { if (S.phase !== 4) return; Object.assign(S, { phase: 3, pending: null, sel: null, stage: 0, imgSet: [] }); A.orbs = []; render(); };
+$('#t2resetMap').onclick = () => { clearMap(); S.pending = null; render(); };
+$('#t2defMap').onclick = () => { if (S.phase !== 3) return; S.map = L.defaultMap(NX(), NY()); menu.hidden = true; S.pending = null; showMap(Math.min(70, 900 / NX())); render(); };
+$('#t2play').onclick = () => { if (!complete()) return; Object.assign(S, { phase: 4, pending: null, sel: null, stage: 0, imgSet: [], armed: true }); A.orbs = []; render(); };
+/* «Paso atrás»: etapa anterior (Límite) o borra el conjunto elegido (Imagen); vuelve a armar el juego */
+$('#t2stepBack').onclick = () => {
+  if (S.phase !== 4) return; const now = performance.now(); S.armed = true;
+  if (S.mode === 'img') { S.imgSet = []; A.orbs = []; render(); return; }
+  if (S.stage > 1) S.stage--; else { S.sel = null; S.stage = 0; }
+  render(true); stageEnter(now);
+};
+/* dos formas de jugar: «Límite» (las 6 etapas al pulsar una pieza) e «Imagen de un conjunto» (arrastrar / encerrar) */
+[['lim', '#t2modeLim'], ['img', '#t2modeImg']].forEach(([m, id]) => { $(id).onclick = () => {
+  if (!complete()) return;
+  Object.assign(S, { mode: m, sel: null, stage: 0, imgSet: [], armed: true }); if (S.phase === 3) S.phase = 4; A.orbs = []; render();
+}; });
+$('#t2resetAll').onclick = () => {
+  if (document.fullscreenElement) document.exitFullscreen(); setMax(false);
+  Object.assign(S, { phase: 1, nx: 0, ny: 0, ord: { x: [], y: [] }, inv: { x: [], y: [] }, ed: { x: new Set(), y: new Set() }, map: [], focus: null, pending: null, sel: null, stage: 0 });
+  A.orbs = []; A.flash.clear(); render();
+};
+/* «Flechas»: con ellas se ven los enlaces de f; sin ellas, la función se muestra con luz */
+$('#t2arrows').onclick = () => {
+  if (S.phase < 3) return;
+  S.arrows = !S.arrows; const now = performance.now();
+  if (S.arrows) S.map.forEach((_, i) => { A.arrowBorn[i] = now + i * Math.min(40, 600 / NX()); });
+  A.orbs = A.orbs.filter(o => !o.free);
+  if (S.phase === 4) { if (S.mode === 'img') imgEnter(now); else stageEnter(now); }
+  render();
+};
+/* «Velocidad»: escala la duración de los viajes de luz y de los bloques (0,05× a 2,3×; empieza en 0,3×) */
+/* escala logarítmica: el centro del deslizador es 0,3× y los extremos 0,04× y 2,3× (más precisión en lo lento) */
+const SPD0 = 0.3, SPDmin = 0.04, SPDmax = 2.3;
+const spdToS = v => v >= SPD0 ? Math.log(v / SPD0) / Math.log(SPDmax / SPD0) : -Math.log(SPD0 / v) / Math.log(SPD0 / SPDmin);
+const sToSpd = t => t >= 0 ? SPD0 * Math.pow(SPDmax / SPD0, t) : SPD0 * Math.pow(SPDmin / SPD0, -t);
+function setSpd(v, from) {
+  if (!isFinite(v)) return;
+  SPD = Math.round(Math.max(SPDmin, Math.min(SPDmax, v)) * 100) / 100;
+  if (from !== 'range') $('#t2spd').value = spdToS(SPD).toFixed(3);
+  if (from !== 'num') $('#t2spdN').value = SPD.toFixed(2);
+}
+$('#t2spd').addEventListener('input', e => setSpd(sToSpd(+e.target.value), 'range'));
+$('#t2spdN').addEventListener('input', e => { const v = parseFloat(String(e.target.value).replace(',', '.')); if (v >= SPDmin && v <= SPDmax) setSpd(v, 'num'); });
+$('#t2spdN').addEventListener('change', e => setSpd(parseFloat(String(e.target.value).replace(',', '.')) || SPD));
+$('#t2spd').addEventListener('dblclick', () => setSpd(SPD0));   /* doble clic: vuelve a 0,3× */
+['#t2spd', '#t2spdN'].forEach(id => $(id).addEventListener('wheel', e => {   /* rueda: ±0,01 por paso (Shift: ±0,1) */
+  e.preventDefault(); const d = (e.shiftKey ? 0.1 : 0.01) * (e.deltaY < 0 || e.deltaX < 0 ? 1 : -1); setSpd(SPD + d);
+}, { passive: false }));
+/* «Orden»: muestra u oculta la numeración x_1, x_2, … de las fichas */
+$('#t2order').onclick = () => { if (S.phase === 1) return; S.order = !S.order; render(); };
+['x', 'y'].forEach(side => { $('#t2foc' + side.toUpperCase()).onclick = () => {
+  if (S.phase === 1) return;
+  S.focus = S.focus === side ? null : side; camTo(viewForPhase());
+  if (S.focus) S.ord[side].forEach((_, i) => A.flash.set(side + i, performance.now() + 650));
+  render();
+}; });
+$('#t2home').onclick = () => { if (S.phase === 1) return; S.focus = null; camTo(overview()); render(); };
+/* pantalla completa solo para el dibujo (con respaldo si el navegador no la permite) */
+const stage = $('#t2stage');
+function fsSync() { const on = document.fullscreenElement === stage || stage.classList.contains('max'); $('#t2fs').title = on ? 'Salir de pantalla completa (Esc)' : 'Pantalla completa'; $('#t2fs').classList.toggle('on', on); }
+function setMax(on) { stage.classList.toggle('max', on); fsSync(); }
+$('#t2fs').onclick = () => {
+  if (document.fullscreenElement) { document.exitFullscreen(); return; }
+  if (stage.classList.contains('max')) { setMax(false); return; }
+  let p = null; try { p = stage.requestFullscreen ? stage.requestFullscreen() : null; } catch (e) {}
+  if (p && p.catch) p.catch(() => setMax(true));
+  setTimeout(() => { if (!document.fullscreenElement) setMax(true); }, 400);
+};
+document.addEventListener('fullscreenchange', fsSync);
+/* constante: todos los nodos de X van a y_j */
+const menu = $('#t2constMenu');
+$('#t2constBtn').onclick = e => {
+  e.stopPropagation();
+  if (!menu.hidden) { menu.hidden = true; return; }
+  menu.innerHTML = L.range(NY()).map(j => '<button data-j="' + j + '">' + tex(nm('y', j)) + '</button>').join('');
+  menu.hidden = false;
+};
+menu.addEventListener('click', e => {
+  const b = e.target.closest('[data-j]'); if (!b) return;
+  S.map = Array(NX()).fill(+b.dataset.j); menu.hidden = true; S.pending = null; showMap(Math.min(50, 700 / NX())); render();
+});
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('#app2 .const')) menu.hidden = true; });
+document.addEventListener('keydown', e => {
+  if (root.hidden || e.key !== 'Escape') return;
+  if (stage.classList.contains('max')) setMax(false);
+  menu.hidden = true;
+  if (S.phase === 4 && S.mode === 'img' && S.imgSet.length) { S.imgSet = []; A.orbs = []; render(); return; }
+  if (S.phase === 4 && S.sel !== null) { S.sel = null; S.stage = 0; stageEnter(performance.now()); render(); }
+  else if (S.pending !== null) { S.pending = null; render(); }
+});
+
+/* ---------- selector de juego en el encabezado ---------- */
+document.querySelectorAll('.gtab').forEach(b => b.addEventListener('click', () => {
+  const g2 = b.dataset.game === '2';
+  if (document.fullscreenElement) document.exitFullscreen();
+  app1.hidden = g2; root.hidden = !g2;
+  document.querySelectorAll('.gtab').forEach(t => { t.classList.toggle('on', t === b); t.setAttribute('aria-selected', String(t === b)); });
+  render();
+  (g2 ? root : app1).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+
+function boot() { reindex(); render(); }
+if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
+requestAnimationFrame(frame);
+})();
+</script>
+<style>#volver{position:fixed;left:14px;top:12px;z-index:50;font:14px ui-monospace,Consolas,monospace;color:#e8e4f4;text-decoration:none;background:rgba(20,16,40,.85);border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 15px 6px 11px;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:border-color .2s,color .2s}#volver:hover{border-color:#f0b35a;color:#f0b35a}body{padding-top:44px}</style>
+<a id="volver" href="../../index.html#presentaciones" title="Semillero de Matemáticas">← Volver al Semillero</a>
 </body>
 </html>

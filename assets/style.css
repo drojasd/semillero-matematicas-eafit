@@ -172,3 +172,13 @@ footer { margin-top: 80px; padding: 32px 16px; text-align: center; color: var(--
 @media (max-width: 700px) { .destacado { grid-template-columns: 1fr; } }
 .vista-datos svg { width: 100%; height: auto; display: block; }
 .vista-datos text { fill: var(--muted); font-size: 11px; }
+
+/* Botón de idioma (data/i18n.js): globo + ES/EN, resalta el idioma activo */
+.idioma { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid #ffffff2e; background: #ffffff0d; color: var(--muted); cursor: pointer;
+  font-family: inherit; font-weight: 700; font-size: .72rem; line-height: 1; letter-spacing: .12em; transition: border-color .2s, color .2s; }
+.idioma:hover { border-color: var(--puras); color: var(--ink); }
+.idioma .sep { opacity: .4; }
+.idioma.es [data-idioma-es], .idioma.en [data-idioma-en] { color: var(--ink); }
+.card .tag .idiomas { float: right; font-size: .68rem; letter-spacing: .1em; color: var(--muted);
+  border: 1px solid #ffffff26; border-radius: 6px; padding: 1px 6px; }

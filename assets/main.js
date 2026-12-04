@@ -11,21 +11,38 @@
   const esc = (t) =>
     String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-  const LINEAS = { puras: "Puras", biomat: "Biomat", ambas: "Puras · Biomat" };
-  const TIPOS = { teorica: "Teórica", practica: "Práctica", taller: "Taller", charla: "Charla", festivo: "Festivo" };
+  // Idioma (data/i18n.js): t() elige el idioma de un campo de sitio.js; L() da un texto de la interfaz.
+  const I = window.I18N;
+  const t = window.t, L = window.L, EN = window.LANG === "en";
+  I.aplicar();
+  const btnIdioma = $("#idioma");
+  btnIdioma.classList.add(EN ? "en" : "es");
+  btnIdioma.title = L("cambiar");
+  btnIdioma.setAttribute("aria-label", L("cambiar"));
+  btnIdioma.addEventListener("click", I.cambiar);
+  // Enlace a una presentación: si está en varios idiomas, la abre en el elegido.
+  const enlaceIdioma = (p) => {
+    const idiomas = p.idiomas || ["es"];
+    if (!p.enlace || idiomas.length < 2 || /^https?:/.test(p.enlace)) return p.enlace;
+    const [ruta, hash] = p.enlace.split("#");
+    return ruta + (ruta.includes("?") ? "&" : "?") + "lang=" + window.LANG + (hash ? "#" + hash : "");
+  };
 
-  $("[data-horario]").textContent = S.horario;
+  const LINEAS = L("lineas");
+  const TIPOS = L("tipos");
+
+  $("[data-horario]").textContent = t(S.horario, "horario");
   $("[data-salon]").textContent = S.salon;
-  $("[data-requisitos]").textContent = S.requisitos;
+  $("[data-requisitos]").textContent = t(S.requisitos, "requisitos");
   $("[data-semestre]").textContent = S.semestre;
   $("[data-semestre-text]").textContent = S.semestre;
   $("[data-semestre-spaced]").textContent = S.semestre.split("").join(" ");
 
   document.querySelectorAll("[data-whatsapp]").forEach((a) => (a.href = S.whatsapp));
   $("[data-ecard]").src = S.curso.ecard;
-  $("[data-curso-nivel]").textContent = S.curso.nivel;
-  $("[data-curso-pregunta]").textContent = S.curso.pregunta;
-  $("[data-curso-titulo]").textContent = S.curso.titulo;
+  $("[data-curso-nivel]").textContent = t(S.curso.nivel, "curso.nivel");
+  $("[data-curso-pregunta]").textContent = t(S.curso.pregunta, "curso.pregunta");
+  $("[data-curso-titulo]").textContent = t(S.curso.titulo, "curso.titulo");
   $("#lista-coordinadores").innerHTML = S.coordinadores
     .map((c) => `<div><strong>${esc(c.nombre)}</strong><a href="mailto:${esc(c.correo)}">${esc(c.correo)}</a></div>`)
     .join("");
@@ -33,38 +50,43 @@
   const sesiones = $("#lista-sesiones");
   sesiones.innerHTML = S.cronograma
     .map((s, i) => {
-      const titulo = s.enlace ? `<a href="${esc(s.enlace)}">${esc(s.titulo)}</a>` : esc(s.titulo);
+      const tt = t(s.titulo, "cronograma." + i);
+      const titulo = s.enlace ? `<a href="${esc(s.enlace)}">${esc(tt)}</a>` : esc(tt);
       return `<li class="sesion" data-linea="${esc(s.linea)}">
         <span class="num">${i + 1}</span>
         <div>
           <h3>${titulo}</h3>
-          <p class="fecha">${esc(s.fecha)}</p>
+          <p class="fecha">${esc(t(s.fecha, "cronograma." + i + ".fecha"))}</p>
           <p class="meta"><span class="pill ${esc(s.tipo)}">${esc(TIPOS[s.tipo] || s.tipo)}</span>
             <span class="pill linea-${esc(s.linea)}">${esc(LINEAS[s.linea] || s.linea)}</span>
-            ${esc((s.ponentes || ["Por definir"]).join(", "))}</p>
+            ${esc((s.ponentes || [L("porDefinir")]).map((x) => t(x)).join(", "))}</p>
         </div>
       </li>`;
     })
     .join("");
 
-  const card = (p, accion) => `<article class="card linea-${esc(p.linea)}">
-      <p class="tag">${esc(LINEAS[p.linea] || "")}</p>
-      <h3>${esc(p.titulo)}</h3>
-      <p>${esc(p.descripcion)}</p>
-      <a class="cta" href="${esc(p.enlace)}">${accion} →</a>
+  const card = (p, accion, i) => {
+    const idiomas = (p.idiomas || ["es"]).join(",");
+    const marca = L("idiomasDe")[idiomas] || idiomas.toUpperCase();
+    return `<article class="card linea-${esc(p.linea)}">
+      <p class="tag">${esc(LINEAS[p.linea] || "")}<span class="idiomas">${esc(marca)}</span></p>
+      <h3>${esc(t(p.titulo, i + ".titulo"))}</h3>
+      <p>${esc(t(p.descripcion, i + ".descripcion"))}</p>
+      <a class="cta" href="${esc(enlaceIdioma(p))}">${accion} →</a>
     </article>`;
+  };
   $("#lista-investigacion").innerHTML = S.investigacion
     .map(
-      (p) => `<article class="card linea-${esc(p.linea)}">
-      <p class="tag">${esc(p.estado)}</p>
-      <h3>${esc(p.titulo)}</h3>
-      <p>${esc(p.descripcion)}</p>
-      ${p.enlace ? `<a class="cta" href="${esc(p.enlace)}">Explorar →</a>` : ""}
+      (p, i) => `<article class="card linea-${esc(p.linea)}">
+      <p class="tag">${esc(t(p.estado, "investigacion." + i + ".estado"))}</p>
+      <h3>${esc(t(p.titulo, "investigacion." + i + ".titulo"))}</h3>
+      <p>${esc(t(p.descripcion, "investigacion." + i + ".descripcion"))}</p>
+      ${p.enlace ? `<a class="cta" href="${esc(enlaceIdioma(p))}">${L("explorar")} →</a>` : ""}
     </article>`
     )
     .join("");
-  $("#lista-presentaciones").innerHTML = S.presentaciones.map((p) => card(p, "Abrir presentación")).join("");
-  $("#lista-documentos").innerHTML = S.documentos.map((p) => card(p, "Abrir documento")).join("");
+  $("#lista-presentaciones").innerHTML = S.presentaciones.map((p, i) => card(p, L("abrirPresentacion"), "presentaciones." + i)).join("");
+  $("#lista-documentos").innerHTML = S.documentos.map((p, i) => card(p, L("abrirDocumento"), "documentos." + i)).join("");
   // Una sección sin contenido se oculta (su pestaña también, si queda vacía).
   ["presentaciones", "documentos"].forEach((id) => {
     if (!S[id].length) $("#" + id).hidden = true;
@@ -73,14 +95,14 @@
   // Curso GSUA-CSB: cada módulo enlaza a su página en MATLAB y en Python.
   const K = S.cursoGSUA;
   if (K) {
-    $("[data-curso-desc]").textContent = K.descripcion;
+    $("[data-curso-desc]").textContent = t(K.descripcion, "cursoGSUA.descripcion");
     $("#lista-curso").innerHTML = K.modulos
       .map((m) => {
         const n = String(m.n).padStart(2, "0");
         return `<article class="card linea-biomat">
-      <p class="tag">Módulo ${m.n}</p>
-      <h3>${esc(m.titulo)}</h3>
-      <p>${esc(m.tema)}</p>
+      <p class="tag">${L("modulo")} ${m.n}</p>
+      <h3>${esc(t(m.titulo, "modulo." + m.n + ".titulo"))}</h3>
+      <p>${esc(t(m.tema, "modulo." + m.n + ".tema"))}</p>
       <p class="cta-par"><a class="cta" href="${esc(K.base)}modulo-${n}-matlab.html" target="_blank" rel="noopener">MATLAB →</a>
         <a class="cta" href="${esc(K.base)}modulo-${n}-python.html" target="_blank" rel="noopener">Python →</a></p>
     </article>`;
@@ -89,17 +111,17 @@
     // Hands-on destacado, con el tablero de vista previa de los datos.
     const H = K.handson;
     $("#curso-handson").innerHTML = `<div>
-        <p class="tag">Hands-on · MATLAB y Python</p>
-        <h3>${esc(H.titulo)}</h3>
-        <p class="muted">${esc(H.texto)}</p>
+        <p class="tag">${L("handsonTag")}</p>
+        <h3>${esc(t(H.titulo, "handson.titulo"))}</h3>
+        <p class="muted">${esc(t(H.texto, "handson.texto"))}</p>
         <div class="botones">
-          <a class="boton" href="${esc(H.tablero)}">Ver el tablero de datos →</a>
-          <a class="boton sec" href="${esc(H.zip)}">Descargar (.zip)</a>
-          <a class="boton sec" href="${esc(H.instrucciones)}" target="_blank" rel="noopener">Instrucciones</a>
-          <a class="boton sec" href="${esc(H.fuentes)}" target="_blank" rel="noopener">Fuentes de los datos</a>
+          <a class="boton" href="${esc(H.tablero)}">${L("verTablero")}</a>
+          <a class="boton sec" href="${esc(H.zip)}">${L("descargarZip")}</a>
+          <a class="boton sec" href="${esc(H.instrucciones)}" target="_blank" rel="noopener">${L("instrucciones")}</a>
+          <a class="boton sec" href="${esc(H.fuentes)}" target="_blank" rel="noopener">${L("fuentesDatos")}</a>
         </div>
       </div>
-      <a href="${esc(H.tablero)}" class="vista-datos" aria-label="Abrir el tablero"></a>`;
+      <a href="${esc(H.tablero)}" class="vista-datos" aria-label="${L("abrirTablero")}"></a>`;
     // Vista previa: casos semanales de dengue en Medellín y Cali (SIVIGILA), leídos de los CSV del hands-on.
     const carpeta = H.tablero.replace(/[^/]+$/, "datos/");
     Promise.all(["dengue_medellin_sivigila.csv", "dengue_cali_sivigila.csv"].map((f) =>
@@ -109,12 +131,12 @@
         const W = 420, Hh = 190, top = Math.max(...ys.flat());
         const ruta = (y) => y.map((v, i) => `${i ? "L" : "M"}${((i / (y.length - 1)) * W).toFixed(1)},${(Hh - 22 - (v / top) * (Hh - 40)).toFixed(1)}`).join("");
         const anios = [2010, 2014, 2018, 2022].map((a) => `<text x="${((a - 2010) * 52 / (ys[0].length - 1)) * W}" y="${Hh - 4}">${a}</text>`).join("");
-        $(".vista-datos").innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Casos semanales de dengue en Medellín y Cali, 2010 a 2024">
+        $(".vista-datos").innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${L("vistaDatosAria")}">
           <path d="${ruta(ys[0])}" fill="none" stroke="var(--biomat)" stroke-width="1.4"/>
           <path d="${ruta(ys[1])}" fill="none" stroke="var(--puras)" stroke-width="1.4" opacity=".85"/>
           <g class="ejes">${anios}</g>
           <text x="0" y="12" style="fill:var(--biomat);font-weight:600">Medellín</text><text x="70" y="12" style="fill:var(--puras);font-weight:600">Cali</text>
-          <text x="${W}" y="12" text-anchor="end">dengue, casos por semana</text></svg>`;
+          <text x="${W}" y="12" text-anchor="end">${L("vistaDatosLeyenda")}</text></svg>`;
       })
       .catch(() => {});
     // Papers de los modelos, con su diagrama de compartimientos.
@@ -124,18 +146,18 @@
       <p class="tag">${p.anio} · ${esc(p.revista)}</p>
       <h3>${esc(p.titulo)}</h3>
       <p class="autores">${esc(p.autores)}</p>
-      <p>${esc(p.aporte)}</p>
-      ${D ? p.diagramas.map((d) => D.dibujar(d) + `<p class="nota">${esc(D.specs[d].titulo)}. ${esc(D.specs[d].nota || "")}</p>`).join("") : ""}
-      <p class="usa">En el hands-on: ${p.modelos.map((m) => `<code>${esc(m)}</code>`).join(", ")}</p>
-      <p class="cta-par" style="margin-top:auto"><a class="cta" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">Leer el paper (doi:${esc(p.doi)}) →</a></p>
+      <p>${esc(t(p.aporte, "paper." + p.doi + ".aporte"))}</p>
+      ${D ? p.diagramas.map((d) => D.dibujar(d) + `<p class="nota">${esc(t(D.specs[d].titulo))}. ${esc(t(D.specs[d].nota || ""))}</p>`).join("") : ""}
+      <p class="usa">${L("enHandson")} ${p.modelos.map((m) => `<code>${esc(m)}</code>`).join(", ")}</p>
+      <p class="cta-par" style="margin-top:auto"><a class="cta" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${L("leerPaper")} (doi:${esc(p.doi)}) →</a></p>
     </article>`)
       .join("");
     // Resto de enlaces, agrupados.
-    const grupos = [...new Set(K.enlaces.map((e) => e.grupo))];
+    const grupos = [...new Set(K.enlaces.map((e) => t(e.grupo)))];
     $("#curso-enlaces").innerHTML = grupos
       .map((g) => `<div><h4>${esc(g)}</h4><ul>${K.enlaces
-        .filter((e) => e.grupo === g)
-        .map((e) => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.texto)}</a></li>`)
+        .filter((e) => t(e.grupo) === g)
+        .map((e) => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(t(e.texto, "enlace." + e.url))}</a></li>`)
         .join("")}</ul></div>`)
       .join("");
   } else {
@@ -144,6 +166,8 @@
 
   // Retos de identificabilidad (data/retos.js, generado por retos/calificar.py --sitio).
   const R = window.SEMILLERO_RETOS || [];
+  // data/retos.js lo genera retos/calificar.py; los títulos en inglés van en sitio.js (retosEn).
+  const RETOS_EN = S.retosEn || {};
   const num = (x, d) => Number(x).toFixed(d);
   $("#lista-retos").innerHTML = R.map((r) => {
     const filas = r.posiciones
@@ -156,15 +180,15 @@
       .join("");
     const tabla = r.posiciones.length
       ? `<div class="tabla"><table>
-          <thead><tr><th>#</th><th>Equipo</th><th>Penalización</th><th>Aciertos</th>
-          <th>Cobertura</th><th>Error</th></tr></thead><tbody>${filas}</tbody></table></div>`
-      : `<p class="muted">Reto abierto: aún no hay posiciones.</p>`;
+          <thead><tr><th>#</th><th>${L("equipo")}</th><th>${L("penalizacion")}</th><th>${L("aciertos")}</th>
+          <th>${L("cobertura")}</th><th>${L("error")}</th></tr></thead><tbody>${filas}</tbody></table></div>`
+      : `<p class="muted">${L("retoAbierto")}</p>`;
     return `<article class="reto">
-      <p class="tag">Reto R${esc(r.reto)} · ${esc(r.casos)} casos · ${esc(r.parametros.length)} parámetros</p>
-      <h3>${esc(r.titulo)}</h3>
-      <p class="sello"><span>SHA-256 de la verdad</span> <code>${esc(r.sha256_verdad)}</code></p>
-      ${r.kit ? `<p class="cta-par"><a class="cta" href="${esc(r.kit)}" download>Descargar el kit del reto →</a>
-        ${r.instrucciones ? `<a class="cta" href="${esc(r.instrucciones)}" target="_blank" rel="noopener">Instrucciones →</a>` : ""}</p>` : ""}
+      <p class="tag">${L("reto")} R${esc(r.reto)} · ${esc(r.casos)} ${L("casos")} · ${esc(r.parametros.length)} ${L("parametros")}</p>
+      <h3>${esc(t(RETOS_EN[r.reto] ? { es: r.titulo, en: RETOS_EN[r.reto] } : r.titulo))}</h3>
+      <p class="sello"><span>${L("shaVerdad")}</span> <code>${esc(r.sha256_verdad)}</code></p>
+      ${r.kit ? `<p class="cta-par"><a class="cta" href="${esc(r.kit)}" download>${L("descargarKit")}</a>
+        ${r.instrucciones ? `<a class="cta" href="${esc(r.instrucciones)}" target="_blank" rel="noopener">${L("instruccionesFlecha")}</a>` : ""}</p>` : ""}
       ${tabla}
     </article>`;
   }).join("");
@@ -208,4 +232,6 @@
   }
   window.addEventListener("hashchange", mostrar);
   mostrar();
+  if (EN && window.I18N_FALTANTES.length)
+    console.info("[i18n] Campos de data/sitio.js sin inglés (se muestran en español):", window.I18N_FALTANTES);
 })();

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="gr" viewBox="30 18 625 335" role="img" aria-label="Human–mosquito compartment graph, with and without Wolbachia">
+<style>
+  .gr .n{fill:#fff;stroke:#1f3a5f;stroke-width:1.3}
+  .gr .l{font:italic 20px KaTeX_Math,'Latin Modern Math','Cambria Math','Times New Roman',serif;fill:#111}
+  .gr .s{font:italic 12px KaTeX_Math,'Latin Modern Math','Cambria Math','Times New Roman',serif;fill:#111}
+  .gr .g{font:13px 'Segoe UI Symbol','DejaVu Sans','Apple Symbols',sans-serif;fill:#111}
+  .gr .x{stroke:#111;stroke-width:1.2}
+  .gr .e{fill:none;stroke-width:1.4}
+</style>
+<defs>
+  <marker id="f-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#22668d"/></marker>
+  <marker id="f-azul" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#2f6db5"/></marker>
+  <marker id="f-naranja" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#ee7a30"/></marker>
+  <marker id="f-rojo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#d03027"/></marker>
+  <marker id="f-celeste" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#35a9de"/></marker>
+  <marker id="f-morado" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#a5359f"/></marker>
+  <marker id="f-vino" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#85296e"/></marker>
+  <marker id="f-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#56a83a"/></marker>
+</defs>
+<g>
+  <ellipse cx="147.5" cy="212.5" rx="84.5" ry="56.5" class="n"/>
+  <ellipse cx="307.5" cy="103.5" rx="55" ry="32.5" class="n"/>
+  <ellipse cx="332.5" cy="309.5" rx="55" ry="32.5" class="n"/>
+</g>
+<g>
+  <path class="e" d="M91.5,312.0 C62.0,300.0 44.0,215.0 52.0,150.0 C60.0,95.0 98.0,70.0 126.5,71.0" stroke="#2f6db5" marker-end="url(#f-azul)"/>
+  <path class="e" d="M175.5,71.3 C196.0,74.0 206.0,92.0 204.0,112.0 C202.0,130.0 190.0,133.0 184.0,136.0 C172.0,141.0 165.0,152.0 163.0,162.9" stroke="#ee7a30" marker-end="url(#f-naranja)"/>
+  <path class="e" d="M144.3,207.0 C142.0,208.0 132.0,209.0 124.0,212.0" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M153.7,207.0 C156.0,208.0 166.0,209.0 173.6,211.8" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M120.7,248.6 C135.0,262.0 160.0,262.0 176.8,247.2" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M148.0,269.0 C148.0,284.0 146.0,296.0 140.0,303.0" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M190.3,252.4 C192.0,266.0 214.0,268.0 216.0,284.0 C218.0,302.0 208.0,312.0 200.5,312.8" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M252.0,102.0 C236.0,102.0 228.0,110.0 205.0,112.0" stroke="#d03027" stroke-dasharray="4 2.6" marker-end="url(#f-rojo)"/>
+  <path class="e" d="M172.5,182.9 C200.0,182.0 226.0,176.0 232.0,166.0 C240.0,150.0 268.0,148.0 307.0,147.0" stroke="#d03027" stroke-dasharray="4 2.6" marker-end="url(#f-rojo)"/>
+  <path class="e" d="M172.5,183.2 C214.0,190.0 246.0,200.0 250.0,224.0 C254.0,254.0 292.0,266.0 329.0,266.0" stroke="#d03027" stroke-dasharray="4 2.6" marker-end="url(#f-rojo)"/>
+  <path class="e" d="M293.0,290.8 C293.0,232.0 282.0,192.0 252.0,180.0 C222.0,168.0 207.0,150.0 204.0,115.0" stroke="#d03027" stroke-dasharray="4 2.6" marker-end="url(#f-rojo)"/>
+  <path class="e" d="M333.0,128.5 C333.0,152.0 286.0,152.0 284.0,127.5" stroke="#ee7a30" marker-end="url(#f-naranja)"/>
+  <path class="e" d="M358.0,286.5 C358.0,262.0 310.0,262.0 309.1,283.5" stroke="#ee7a30" marker-end="url(#f-naranja)"/>
+  <path class="e" d="M393.5,59.8 C372.0,58.0 342.0,64.0 337.3,79.9" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M395.6,70.9 C392.0,150.0 389.0,230.0 386.0,304.0" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M394.9,52.9 C382.0,40.0 386.0,28.0 420.0,27.0 C452.0,27.0 462.0,34.0 464.0,42.0 C466.0,52.0 478.0,57.0 487.5,57.9" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M452.5,111.9 C466.0,100.0 466.0,74.0 442.4,63.6" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M363.0,103.0 C380.0,103.0 380.0,124.0 388.0,133.0 C395.0,140.0 405.0,137.0 410.9,128.6" stroke="#35a9de" marker-end="url(#f-celeste)"/>
+  <path class="e" d="M441.6,207.4 C432.0,200.0 428.0,160.0 428.0,135.5" stroke="#35a9de" marker-end="url(#f-celeste)"/>
+  <path class="e" d="M449.1,291.4 C440.0,280.0 430.0,200.0 428.0,135.5" stroke="#35a9de" marker-end="url(#f-celeste)"/>
+  <path class="e" d="M490.5,210.0 C515.0,210.0 519.0,238.0 521.0,252.0 C524.0,280.0 558.0,282.0 570.3,272.3" stroke="#35a9de" marker-end="url(#f-celeste)"/>
+  <path class="e" d="M497.5,296.9 C530.0,295.0 558.0,289.0 570.9,272.4" stroke="#35a9de" marker-end="url(#f-celeste)"/>
+  <path class="e" d="M597.4,249.7 C617.0,247.0 637.0,230.0 633.0,205.0 C631.0,192.0 626.0,186.0 623.5,186.0" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M574.8,183.4 C565.0,172.0 567.0,152.0 575.0,150.0 C583.0,148.0 584.0,146.0 584.9,140.3" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M574.5,186.9 C542.0,186.0 504.0,190.0 488.0,196.0" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M574.5,188.4 C530.0,196.0 476.0,222.0 474.1,272.5" stroke="#22668d" marker-end="url(#f-teal)"/>
+  <path class="e" d="M557.0,227.0 C553.0,203.0 524.0,180.0 484.0,178.0 C462.0,177.0 448.0,152.0 444.0,132.0" stroke="#85296e" marker-end="url(#f-vino)"/>
+  <path class="e" d="M596.8,94.5 C595.0,74.0 566.0,60.0 536.5,58.1" stroke="#a5359f" marker-end="url(#f-morado)"/>
+  <path class="e" d="M451.6,229.8 C450.0,240.0 424.0,245.0 402.0,243.0 C362.0,240.0 346.0,200.0 341.1,127.1" stroke="#a5359f" marker-end="url(#f-morado)"/>
+  <path class="e" d="M458.0,318.0 C455.0,336.0 402.0,346.0 364.9,334.5" stroke="#a5359f" marker-end="url(#f-morado)"/>
+  <path class="e" d="M573.5,118.0 C520.0,119.0 486.0,129.0 482.0,145.0 C478.0,165.0 420.0,172.0 391.0,174.0" stroke="#56a83a" stroke-dasharray="1.2 2.2" marker-end="url(#f-verde)"/>
+  <path class="e" d="M575.9,129.3 C570.0,146.0 541.0,145.0 527.0,152.0 C519.0,160.0 519.0,180.0 519.0,193.0" stroke="#56a83a" stroke-dasharray="1.2 2.2" marker-end="url(#f-verde)"/>
+</g>
+<g>
+  <circle cx="151" cy="71" r="22" class="n"/>
+  <text x="139.5" y="78" class="l">H</text>
+  <text x="155.5" y="85" class="s">S</text>
+  <circle cx="149" cy="183" r="22" class="n"/>
+  <text x="137.5" y="190" class="l">H</text>
+  <text x="153.5" y="180" class="s">l</text>
+  <text x="153.5" y="197" class="s">I</text>
+  <circle cx="106" cy="229" r="22" class="n"/>
+  <text x="94.5" y="236" class="l">H</text>
+  <text x="110.5" y="226" class="s">d</text>
+  <text x="110.5" y="243" class="s">I</text>
+  <circle cx="192" cy="228" r="22" class="n"/>
+  <text x="180.5" y="235" class="l">H</text>
+  <text x="196.5" y="225" class="s">g</text>
+  <text x="196.5" y="242" class="s">I</text>
+  <circle cx="116" cy="313" r="22" class="n"/>
+  <text x="104.5" y="320" class="l">H</text>
+  <text x="120.5" y="327" class="s">R</text>
+  <circle cx="176" cy="313" r="22" class="n"/>
+  <text x="164.5" y="320" class="l">H</text>
+  <text x="180.5" y="327" class="s">D</text>
+  <circle cx="284" cy="103" r="22" class="n"/>
+  <text x="271.0" y="110" class="l">M</text>
+  <text x="290.0" y="100" class="s">I</text>
+  <text x="290.0" y="117" class="g">♀</text>
+  <circle cx="333" cy="104" r="22" class="n"/>
+  <text x="320.0" y="111" class="l">M</text>
+  <text x="339.0" y="101" class="s">S</text>
+  <text x="339.0" y="118" class="g">♀</text>
+  <circle cx="309" cy="308" r="22" class="n"/>
+  <text x="296.0" y="315" class="l">M</text>
+  <text x="315.0" y="305" class="s">I</text>
+  <text x="315.0" y="322" class="g">♀</text>
+  <line x1="294" y1="293" x2="324" y2="323" class="x"/>
+  <circle cx="358" cy="311" r="22" class="n"/>
+  <text x="345.0" y="318" class="l">M</text>
+  <text x="364.0" y="308" class="s">S</text>
+  <text x="364.0" y="325" class="g">♀</text>
+  <line x1="343" y1="296" x2="373" y2="326" class="x"/>
+  <circle cx="418" cy="61" r="22" class="n"/>
+  <text x="411.5" y="68" class="l">A</text>
+  <circle cx="428" cy="111" r="22" class="n"/>
+  <text x="421.5" y="118" class="l">E</text>
+  <circle cx="512" cy="58" r="22" class="n"/>
+  <text x="499.0" y="65" class="l">M</text>
+  <text x="518.0" y="72" class="g">♂</text>
+  <circle cx="597" cy="119" r="22" class="n"/>
+  <text x="584.0" y="126" class="l">M</text>
+  <text x="603.0" y="116" class="s">W</text>
+  <text x="603.0" y="133" class="g">♂</text>
+  <circle cx="599" cy="187" r="22" class="n"/>
+  <text x="588.5" y="194" class="l">A</text>
+  <text x="602.5" y="201" class="s">W</text>
+  <circle cx="466" cy="210" r="22" class="n"/>
+  <text x="453.0" y="217" class="l">M</text>
+  <text x="472.0" y="207" class="s">W</text>
+  <text x="472.0" y="224" class="g">♀</text>
+  <circle cx="573" cy="248" r="22" class="n"/>
+  <text x="562.5" y="255" class="l">E</text>
+  <text x="576.5" y="262" class="s">W</text>
+  <circle cx="473" cy="297" r="22" class="n"/>
+  <text x="460.0" y="304" class="l">M</text>
+  <text x="479.0" y="294" class="s">W</text>
+  <text x="479.0" y="311" class="g">♀</text>
+  <line x1="458" y1="282" x2="488" y2="312" class="x"/>
+</g>
+</svg>
